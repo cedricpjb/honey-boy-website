@@ -1,0 +1,16 @@
+{
+  "summary": "Honey Boy is inside Eupouria at 1568 N. High St. Walk into Eupouria and look for the Honey Boy counter.",
+  "steps": [
+    { "n": 1, "label": "On High St, look for Eupouria", "detail": "TODO(Cedric): the landmark people see from the sidewalk", "videoStart": null, "videoEnd": null, "photo": null },
+    { "n": 2, "label": "Head in through the front door", "detail": "TODO(Cedric): what the door looks like", "videoStart": null, "videoEnd": null, "photo": null },
+    { "n": 3, "label": "Find the Honey Boy counter", "detail": "TODO(Cedric): which way to turn once inside", "videoStart": null, "videoEnd": null, "photo": null },
+    { "n": 4, "label": "Order and grab your pie", "detail": "TODO(Cedric): where pickup orders wait", "videoStart": null, "videoEnd": null, "photo": null }
+  ],
+  "parking": "TODO(Cedric): nearest garage or street parking, confirmed on site",
+  "transit": "TODO(Cedric): nearest bus stop on High St",
+  "accessibility": "TODO(Cedric): steps, ramp, door, confirmed on site",
+  "heroClip": { "start": null, "end": null },
+  "confirm": "Every step is a placeholder until Cedric films the route and the owners approve the wording.",
+  "source": "Cedric's walkthrough (not filmed yet)",
+  "verifiedOn": null
+}

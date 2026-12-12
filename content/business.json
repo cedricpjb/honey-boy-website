@@ -1,0 +1,45 @@
+{
+  "name": "Honey Boy Pizzeria",
+  "tagline": "New York–style slices and 18-inch pies inside Eupouria",
+  "address": {
+    "street": "1568 N High St",
+    "inside": "Eupouria (South Campus Gateway)",
+    "city": "Columbus",
+    "region": "OH",
+    "postalCode": "43201",
+    "country": "US"
+  },
+  "phone": "+13802826678",
+  "phoneDisplay": "(380) 282-6678",
+  "owners": ["The Adkins brothers"],
+  "opened": "2026-09-16",
+  "links": {
+    "orderDirect": "https://cash.app/$honeyboypizzeria",
+    "doordash": "https://www.doordash.com/store/honey-boy-pizzeria-columbus-51381980/",
+    "grubhub": null,
+    "instagram": null,
+    "tiktok": null,
+    "ubereats": null
+  },
+  "confirm": [
+    "Is cash.app/$honeyboypizzeria the checkout link they want on the site, or a Square Online URL?",
+    "Grubhub, Instagram and TikTok links",
+    "Seating status inside Eupouria",
+    "Uber Eats: no listing found on 2026-12-12"
+  ],
+  "source": "Cash App storefront and DoorDash store page; Columbus Navigator and Breakfast With Nick for owners and opening date",
+  "verifiedOn": "2026-12-12",
+  "ordering": {
+    "enabled": true,
+    "mode": "square-sandbox",
+    "pickupOnly": true,
+    "scheduledPickup": false,
+    "pickupEstimateMinutes": 30,
+    "addOns": [
+      "house-ranch",
+      "whipped-ricotta",
+      "house-marinara"
+    ],
+    "confirm": "Pickup estimate (Cash App showed about 33 minutes on 2026-12-12), whether they want scheduled pickup, and that their Cash App storefront is a Square account (needed for on-site ordering)."
+  }
+}

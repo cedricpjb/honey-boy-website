@@ -1,0 +1,17 @@
+{
+  "timeZone": "America/New_York",
+  "note": "end earlier than start means the shift runs past midnight into the next day",
+  "weekly": {
+    "monday":    [{ "start": "17:00", "end": "00:00" }],
+    "tuesday":   [{ "start": "17:00", "end": "00:00" }],
+    "wednesday": [{ "start": "17:00", "end": "00:00" }],
+    "thursday":  [{ "start": "17:00", "end": "02:00" }],
+    "friday":    [{ "start": "16:00", "end": "00:00" }],
+    "saturday":  [{ "start": "11:00", "end": "02:00" }],
+    "sunday":    []
+  },
+  "exceptions": [],
+  "confirm": "Cash App and DoorDash disagree (DoorDash shows 11:00 AM to 1:40 AM). Confirm real hours, and whether Friday closes at midnight, with the owners before launch.",
+  "source": "https://cash.app/$honeyboypizzeria",
+  "verifiedOn": "2026-12-12"
+}

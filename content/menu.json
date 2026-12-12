@@ -1,0 +1,52 @@
+{
+  "currency": "USD",
+  "priceSource": "direct",
+  "source": "https://cash.app/$honeyboypizzeria (direct prices); DoorDash prices kept for reference",
+  "verifiedOn": "2026-12-12",
+  "categories": [
+    {
+      "id": "slices",
+      "name": "Slices",
+      "items": [
+        { "id": "slice-cheese-basil", "name": "Cheese + Basil Slice", "description": "House red sauce, Grande cheese, fresh torn basil, parm snow on top.", "price": null, "soldOut": true, "confirm": "price" },
+        { "id": "slice-og-pepperoni", "name": "OG Pepperoni Slice", "description": null, "price": null, "soldOut": true, "confirm": "price and description" },
+        { "id": "two-cheese-basil", "name": "2 Cheese + Basil Slices", "description": "Signature giant slice with house made sauce, Grande cheese, topped with fresh basil. Times two.", "price": null, "soldOut": true, "confirm": "price" },
+        { "id": "two-og-pepperoni", "name": "2 OG Pepperoni Slices", "description": "2 XL slices with red sauce, mozzarella blend and cup n char pepperonis. Comes with house made ranch.", "price": null, "soldOut": true, "confirm": "price" }
+      ]
+    },
+    {
+      "id": "party-packs",
+      "name": "Party packs",
+      "items": [
+        { "id": "party-pack", "name": "Party Pack", "description": "Round up your homies: choose 4 XL slices and get a couple of ranches on us.", "price": null, "soldOut": true, "confirm": "price" },
+        { "id": "daily-double", "name": "Daily Double", "description": "Your dynamic duo: 1 Cheese + Basil and 1 OG Pepp, two XXL pies. Comes with 4 house-made ranch.", "price": 57.00, "priceFrom": false, "doordashPrice": 66.69 }
+      ]
+    },
+    {
+      "id": "whole-pies",
+      "name": "Whole pies",
+      "items": [
+        { "id": "whole-honey-boy", "name": "Whole Honey Boy Pie", "description": "The namesake. Red sauce, Grande cheese and jalapeños, finished with ricotta dollops and Mike's Hot Honey drizzle.", "price": 35.00, "priceFrom": true, "doordashPrice": 40.95, "signature": true },
+        { "id": "whole-og-pepperoni", "name": "Whole OG Pepperoni", "description": "Cup n char pepperoni over melted cheese and bright red sauce. The classic.", "price": 33.00, "priceFrom": true, "doordashPrice": 38.61, "signature": true },
+        { "id": "whole-cheese-basil", "name": "Whole Cheese + Basil", "description": "Supa classic pie. Red sauce, Grande cheese, fresh torn basil and shaved parmesan.", "price": 29.00, "priceFrom": true, "doordashPrice": 33.93, "signature": true }
+      ]
+    },
+    {
+      "id": "sides",
+      "name": "Sides",
+      "items": [
+        { "id": "garlic-knots", "name": "Garlic Knots", "description": "Knotted pizza dough baked in garlic butter with parsley and parmesan.", "price": 7.75, "doordashPrice": 9.06, "confirm": "description wording (taken from DoorDash)" },
+        { "id": "whipped-ricotta", "name": "Whipped Ricotta (2 oz)", "description": "The same ricotta that goes on the Honey Boy.", "price": 1.25, "doordashPrice": 1.46 }
+      ]
+    },
+    {
+      "id": "extras",
+      "name": "Extras",
+      "items": [
+        { "id": "house-ranch", "name": "House Made Ranch", "description": "We don't use the bottled stuff. Made with love and buttermilk.", "price": 1.00, "doordashPrice": 1.17 },
+        { "id": "house-marinara", "name": "House Made Marinara", "description": "Tomato sauce with garlic and Italian herbs, made in-house.", "price": 1.00, "doordashPrice": 1.17 }
+      ]
+    }
+  ],
+  "doNotUseUntilConfirmed": ["Notorious F.I.G.", "zeppoles", "garlic parm fries", "allergen or vegetarian tags"]
+}

@@ -1,0 +1,8 @@
+{
+  "slicesPerWholePie": 8,
+  "slicesPerPersonDefault": 3,
+  "rules": "Recommend whole pies first (Daily Double when the count is even), then fill with single pies. Add 1 ranch per 4 people. Always show the math and let the customer change it.",
+  "confirm": "Slices per 18-inch pie and the house's own group guidance (ask the owners).",
+  "source": "Industry rule of thumb for 18-inch NY pies; not from Honey Boy yet",
+  "verifiedOn": null
+}
