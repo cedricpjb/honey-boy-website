@@ -23,6 +23,7 @@ export const businessSchema = z.strictObject({
   phoneDisplay: text,
   owners: z.array(text).nonempty(),
   opened: z.iso.date(),
+  gameDay: z.strictObject({ enabled: z.boolean(), message: text }),
   links: z.strictObject({
     orderDirect: link,
     doordash: link,

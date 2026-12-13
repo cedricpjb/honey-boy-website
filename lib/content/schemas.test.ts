@@ -17,6 +17,13 @@ it("rejects blank text and insecure links", () => {
   expect(businessSchema.safeParse(business).success).toBe(false);
 });
 
+it("requires a boolean game-day switch and nonblank banner copy", () => {
+  const banner = businessSchema.shape.gameDay;
+  expect(banner.safeParse({ enabled: true, message: " " }).success).toBe(false);
+  expect(banner.safeParse({ enabled: "false", message: "Game day" }).success).toBe(false);
+  expect(banner.safeParse({ ...loadBusiness().gameDay, enabled: true }).success).toBe(true);
+});
+
 it("accepts both Square modes and rejects unknown values", () => {
   const { ordering } = loadBusiness();
   const mode = businessSchema.shape.ordering.shape.mode;

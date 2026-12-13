@@ -13,6 +13,10 @@
   "phoneDisplay": "(380) 282-6678",
   "owners": ["The Adkins brothers"],
   "opened": "2026-09-16",
+  "gameDay": {
+    "enabled": false,
+    "message": "Game day? Build a squad order"
+  },
   "links": {
     "orderDirect": "https://cash.app/$honeyboypizzeria",
     "doordash": "https://www.doordash.com/store/honey-boy-pizzeria-columbus-51381980/",

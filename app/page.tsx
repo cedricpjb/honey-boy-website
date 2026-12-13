@@ -1,9 +1,10 @@
-import business from "@/content/business.json";
+import { loadBusiness } from "@/lib/content";
 import { orderingEnabled } from "@/lib/ordering";
 import { Slice } from "@/components/doodles";
 import { PillLink } from "@/components/ui";
 
 export default function Home() {
+  const business = loadBusiness();
   return (
     <main
       id="main"
@@ -11,6 +12,11 @@ export default function Home() {
       data-hero
       className="flex flex-1 flex-col items-center justify-center gap-6 px-4 pb-12 text-center"
     >
+      {business.gameDay.enabled && (
+        <PillLink variant="ink" href="/groups">
+          {business.gameDay.message}
+        </PillLink>
+      )}
       <Slice />
       <h1
         translate="no"
