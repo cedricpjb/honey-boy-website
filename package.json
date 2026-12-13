@@ -13,7 +13,7 @@
     "e2e": "playwright test",
     "format": "prettier --write .",
     "content:check": "tsx scripts/check-content.ts",
-    "video:build": "node -e \"console.log('Stub (7.4) - no video generated.')\" --"
+    "video:build": "tsx scripts/video/build.ts"
   },
   "dependencies": {
     "motion": "^15.0.2",

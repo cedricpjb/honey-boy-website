@@ -1,0 +1,318 @@
+.home[data-hero] {
+  padding-top: 0;
+}
+.door-hero {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex: 1;
+  padding-block: var(--header) max(24px, env(safe-area-inset-bottom));
+}
+.door-content {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+}
+.route-top,
+.route-row,
+.route-caption,
+.route-controls,
+.route-links,
+.door-hero button,
+.route-top a {
+  display: flex;
+  align-items: center;
+}
+.route-top,
+.route-row {
+  justify-content: space-between;
+}
+.route-top a,
+.door-hero button {
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+}
+.route-top a:hover {
+  text-decoration: underline;
+}
+.door-hero button {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  gap: 7px;
+  padding: 0 14px;
+  border: 2px solid;
+}
+.door-hero button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.route-top button {
+  border-color: transparent;
+  padding-right: 4px;
+}
+.route-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4svh, 44px);
+  text-align: center;
+}
+.drawing {
+  width: min(100%, 58svh, 620px);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+.drawing .eyebrow {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.route-sketch {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+.route-sketch text {
+  font-family: var(--display);
+}
+.route-sketch .doodle {
+  position: absolute;
+  width: 16%;
+  height: auto;
+  right: 0;
+  top: 0;
+  fill: var(--paper);
+}
+.route-sketch .doodle + .doodle {
+  width: 24%;
+  top: 54%;
+  right: 35%;
+  color: var(--ink);
+  fill: var(--honey);
+}
+.route-copy h1 {
+  color: var(--red);
+  font-size: clamp(2rem, 9.2vw, 4.5rem);
+  letter-spacing: -0.025em;
+}
+.route-copy h1 span {
+  display: block;
+}
+.route-copy h1 span:nth-child(2) {
+  color: var(--ink);
+}
+.intro h1 {
+  font-size: clamp(1.375rem, 5.8vw, 2rem);
+  max-width: 26ch;
+}
+.paper.intro h1 {
+  font-size: clamp(1.5rem, 7.5vw, 2rem);
+}
+.route-links {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: clamp(20px, 3svh, 36px);
+}
+.route-links .pill {
+  font-size: clamp(0.875rem, 3.9vw, 1.25rem);
+  padding-inline: 0.85em;
+  min-height: 48px;
+}
+.revealed .drawing {
+  width: min(76%, 36svh);
+}
+.route-row {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.route-caption {
+  gap: 12px;
+  font-weight: 700;
+  font-size: clamp(1.125rem, 2vw, 1.75rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.route-caption .display {
+  border-radius: 50%;
+  background: var(--honey);
+  color: var(--ink);
+  display: grid;
+  place-content: center;
+  flex: none;
+  font-size: 1.25em;
+  border: 2px solid;
+  width: 1.72em;
+  height: 1.72em;
+  padding-bottom: 0.14em;
+}
+.route-controls {
+  gap: 10px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.route-controls button:first-child {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  min-width: 143px;
+}
+.route-progress {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.route-progress span {
+  height: 8px;
+  flex: 1;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.route-progress i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: var(--red);
+}
+.route-steps {
+  display: grid;
+  gap: 6px;
+  list-style: decimal inside;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.route-steps li::marker {
+  font-variant-numeric: tabular-nums;
+}
+.filmed {
+  background: var(--ink);
+  color: var(--white);
+}
+.filmed :is(picture, video, img, .ink-overlay) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.ink-overlay {
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.filmed .route-copy h1,
+.filmed .route-copy h1 span {
+  color: var(--white);
+  text-shadow: 0 3px 4px var(--ink);
+}
+.filmed .route-bottom,
+.filmed .route-top button {
+  background: color-mix(in srgb, var(--ink) 80%, transparent);
+  padding: 14px;
+  border-radius: var(--radius-card);
+}
+.filmed .route-top button {
+  padding-block: 0;
+  border: 2px solid;
+}
+.filmed .route-controls button:first-child {
+  color: var(--ink);
+  background: var(--white);
+}
+.filmed .route-progress i {
+  background: var(--honey);
+}
+body:has(.filmed) .site-header:not(.solid) :is(.menu-button, .wordmark) {
+  color: var(--white);
+  background: var(--ink);
+  border-radius: var(--radius-control);
+}
+@media (min-width: 769px) {
+  .door-hero {
+    padding-bottom: max(5svh, env(safe-area-inset-bottom));
+  }
+  .intro h1,
+  .paper.intro h1 {
+    max-width: none;
+    font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+  }
+  .intro h1 span {
+    display: inline-block;
+  }
+  .intro .drawing {
+    width: min(78%, 75svh, 780px);
+  }
+  .paper.revealed .route-stage {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    gap: 0;
+    text-align: left;
+  }
+  .paper.revealed .route-copy {
+    width: 56%;
+  }
+  .revealed .drawing {
+    width: 44%;
+  }
+  .revealed .route-copy h1 {
+    font-size: clamp(2.5rem, 5.35vw, 4.5rem);
+  }
+  .filmed.revealed .route-copy h1 {
+    font-size: clamp(3rem, 8.25vw, 7rem);
+  }
+  .paper .route-links {
+    justify-content: flex-start;
+  }
+  .route-links .pill {
+    min-height: 56px;
+    padding-inline: 1.1em;
+  }
+  .route-steps {
+    grid-template-columns: repeat(2, 1fr);
+    font-size: 1.25rem;
+    gap: 12px;
+  }
+  .route-caption {
+    gap: 18px;
+  }
+  .route-controls {
+    gap: 12px;
+  }
+  .route-controls button {
+    padding-inline: 18px;
+    min-height: 48px;
+  }
+  .route-progress {
+    margin-top: 24px;
+    gap: 12px;
+  }
+}
+@media (hover: hover) {
+  .route-controls button:hover,
+  .route-top button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route-caption span + span {
+    animation: step-in var(--fast) var(--ease-out);
+  }
+  .door-hero button:active {
+    transform: scale(0.97);
+  }
+}
+@keyframes step-in {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+}

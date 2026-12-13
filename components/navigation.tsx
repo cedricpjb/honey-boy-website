@@ -101,7 +101,7 @@ export function Header({ cartCount, name, children }: HeaderProps) {
               Find us
             </PillLink>
             <PillLink href="/order">
-              Order<span className="pickup"> pickup</span>{" "}
+              Order<span className="sr-only md:not-sr-only"> pickup</span>{" "}
               <span className="count numeric">{cartCount}</span>
               <span className="sr-only">
                 {cartCount === 1 ? " item" : " items"} in cart

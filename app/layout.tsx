@@ -49,16 +49,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        {!isLive && (
-          <div className="concept">
-            Concept preview by Cedric Piard-Jn Baptiste, not the official{" "}
-            <span translate="no">{business.name}</span> site
+        <div className="site-page">
+          {!isLive && (
+            <div className="concept">
+              Concept preview by Cedric Piard-Jn Baptiste, not the official{" "}
+              <span translate="no">{business.name}</span> site
+            </div>
+          )}
+          <SiteHeader />
+          <div className="flex flex-1 flex-col">
+            {children}
+            <BottomBar />
           </div>
-        )}
-        <SiteHeader />
-        <div className="flex flex-1 flex-col">
-          {children}
-          <BottomBar />
         </div>
         <Footer />
       </body>

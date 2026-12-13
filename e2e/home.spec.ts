@@ -6,8 +6,11 @@ test("home shows the shop name and applies the site's crawler policy", async ({
 }) => {
   const live = process.env.NEXT_PUBLIC_SITE_MODE === "live";
   const response = await page.goto("/");
+  await expect(
+    page.getByRole("banner").getByRole("link", { name: business.name }),
+  ).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    business.name,
+    "New York slices. Hot honey. Inside Eupouria.",
   );
   const banner = page.getByText(
     "Concept preview by Cedric Piard-Jn Baptiste, not the official Honey Boy Pizzeria site",

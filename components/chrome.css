@@ -79,8 +79,7 @@
   gap: 6px;
   font-size: 0.9375rem;
 }
-.nav-row .pill-secondary,
-.pickup {
+.nav-row .pill-secondary {
   display: none;
 }
 .count {
@@ -296,9 +295,6 @@ footer {
   }
   .nav-row .pill-secondary {
     display: inline-flex;
-  }
-  .pickup {
-    display: inline;
   }
   .menu-sheet .doodle {
     position: absolute;
