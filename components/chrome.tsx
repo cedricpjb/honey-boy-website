@@ -25,7 +25,7 @@ function Address() {
   );
 }
 
-function Hours() {
+export function Hours() {
   return (
     <table className="hours">
       <caption className="display">Hours</caption>

@@ -1,9 +1,81 @@
-import { Preview } from "@/components/preview";
+import type { Metadata } from "next";
+import { Bee, HighSt, HoneyDipper, Pie, Slice } from "@/components/doodles";
+import { Builder } from "@/components/home/builder";
+import { GroupRequestForm } from "@/components/pages/group-request-form";
+import { Todo } from "@/components/pages/todo";
+import { PillLink, StickerCard } from "@/components/ui";
+import { loadBusiness, loadHours } from "@/lib/content";
+import { orderingEnabled } from "@/lib/ordering";
+import "../home.css";
+import "../pages.css";
+
+const business = loadBusiness();
+
+export const metadata: Metadata = {
+  title: `Squad orders & catering · ${business.name}`,
+};
+
+const groups = [
+  ["Greek life", Pie],
+  ["Clubs", Bee],
+  ["Watch parties", Slice],
+  ["Office lunches", HoneyDipper],
+  ["Eupouria events", HighSt],
+] as const;
 
 export default function Groups() {
   return (
-    <Preview title="Squad orders & catering">
-      <p>Call the shop to ask about a group order.</p>
-    </Preview>
+    <main id="main" tabIndex={-1} className="page home">
+      <header data-hero className="page-head wrap">
+        <h1>Squad orders &amp; catering</h1>
+        <p>
+          Count your people, check the math, then add the pies to your cart.
+        </p>
+        <PillLink variant="secondary" href="#request">
+          Group request form
+        </PillLink>
+      </header>
+
+      <section id="squad" aria-labelledby="builder-heading">
+        <div className="wrap home-split">
+          <h2 id="builder-heading">Squad Builder</h2>
+          <Builder enabled={orderingEnabled} full />
+        </div>
+      </section>
+
+      <section className="wrap audience" aria-labelledby="audience-heading">
+        <h2 id="audience-heading">Who it’s for</h2>
+        <ul className="cards">
+          {groups.map(([name, Doodle]) => (
+            <li key={name}>
+              <StickerCard>
+                <Doodle />
+                <h3>{name}</h3>
+              </StickerCard>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section
+        id="request"
+        className="wrap home-split group-request"
+        aria-labelledby="request-heading"
+      >
+        <div>
+          <h2 id="request-heading">Group &amp; catering requests</h2>
+          <p>
+            Online requests aren’t open yet. Call to ask about a group order.
+          </p>
+          <p>
+            <a className="pill pill-secondary" href={`tel:${business.phone}`}>
+              Call {business.phoneDisplay}
+            </a>
+          </p>
+          <Todo text="TODO: how far ahead groups need to ask (owners to confirm)" />
+        </div>
+        <GroupRequestForm timeZone={loadHours().timeZone} />
+      </section>
+    </main>
   );
 }
