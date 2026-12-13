@@ -48,3 +48,23 @@ export function cartReducer(
 export function cartLines(cart: Cart): CartLine[] {
   return Object.entries(cart).map(([itemId, qty]) => ({ itemId, qty }));
 }
+
+/** Rebuilds a saved cart, dropping anything that can no longer be ordered. */
+export function restoreCart(saved: unknown, catalog: Menu = menu): Cart {
+  if (!saved || typeof saved !== "object") return {};
+  return Object.entries(saved).reduce<Cart>(
+    (cart, [itemId, qty]) =>
+      cartReducer(cart, { type: "add", itemId, qty: qty as number }, catalog),
+    {},
+  );
+}
+
+/** Display estimate only. Checkout prices every order on the server. */
+export function cartSubtotal(cart: Cart, catalog: Menu = menu) {
+  const items = catalog.categories.flatMap((category) => category.items);
+  const cents = cartLines(cart).reduce((sum, { itemId, qty }) => {
+    const price = items.find((item) => item.id === itemId)?.price ?? 0;
+    return sum + Math.round(price * 100) * qty;
+  }, 0);
+  return cents / 100;
+}

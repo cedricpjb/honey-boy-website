@@ -9,38 +9,99 @@ import {
   type Dispatch,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import {
   cartLines,
   cartReducer,
+  restoreCart,
   type Cart,
   type CartAction,
   type CartLine,
 } from "@/lib/cart";
-import { loadMenu } from "@/lib/content";
-import { Pill, Stepper } from "./ui";
+import { Pill, PillLink } from "./ui";
+
+export const CART_KEY = "honeyboy.cart";
+
+type StoreAction = CartAction | { type: "restore"; saved: Cart };
+
+// Nothing is written back until storage has been read.
+type Store = { cart: Cart; ready: boolean };
+
+function store({ cart, ready }: Store, action: StoreAction): Store {
+  // Merging keeps anything added before storage was read.
+  return action.type === "restore"
+    ? { cart: { ...action.saved, ...cart }, ready: true }
+    : { cart: cartReducer(cart, action), ready };
+}
+
+function parseCart(value: string | null) {
+  try {
+    return restoreCart(JSON.parse(value ?? "null"));
+  } catch {
+    return {};
+  }
+}
 
 const CartContext = createContext<{
   cart: Cart;
   dispatch: Dispatch<CartAction>;
+  ordering: boolean;
+  open: boolean;
+  setOpen: (open: boolean) => void;
 } | null>(null);
 
-function useCart() {
+export function useCart() {
   const value = useContext(CartContext);
   if (!value) throw new Error("Cart controls need a CartProvider");
   return value;
 }
 
-export function CartProvider({ children }: { children: ReactNode }) {
-  const [cart, dispatch] = useReducer(
-    (state: Cart, action: CartAction) => cartReducer(state, action),
-    {},
+export function CartProvider({
+  children,
+  ordering,
+}: {
+  children: ReactNode;
+  /** Read on the server, where the pause switch is visible. */
+  ordering: boolean;
+}) {
+  const [{ cart, ready }, dispatch] = useReducer(store, {
+    cart: {},
+    ready: false,
+  });
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(CART_KEY);
+    } catch {
+      // Storage can be blocked; the cart then lasts for this visit only.
+    }
+    dispatch({ type: "restore", saved: parseCart(saved) });
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    } catch {
+      // Blocked or full storage must not break ordering.
+    }
+  }, [cart, ready]);
+
+  return (
+    <CartContext value={{ cart, dispatch, ordering, open, setOpen }}>
+      {children}
+    </CartContext>
   );
-  return <CartContext value={{ cart, dispatch }}>{children}</CartContext>;
+}
+
+function useCount() {
+  return cartLines(useCart().cart).reduce((sum, line) => sum + line.qty, 0);
 }
 
 export function CartCount() {
-  const { cart } = useCart();
-  const count = cartLines(cart).reduce((sum, line) => sum + line.qty, 0);
+  const count = useCount();
   return (
     <span className="count numeric" role="status" aria-atomic="true">
       {count}
@@ -51,12 +112,44 @@ export function CartCount() {
   );
 }
 
+/** Goes to the menu, or opens the cart when the visitor is already there. */
+export function CartLink({ place }: { place: "header" | "bar" }) {
+  const { setOpen } = useCart();
+  const count = useCount();
+  const onMenu = usePathname() === "/order";
+  // The header owns the announced count, so the bar's copy stays silent.
+  const badge =
+    place === "header" ? (
+      <CartCount />
+    ) : (
+      count > 0 && <span className="count numeric">{count}</span>
+    );
+
+  if (onMenu)
+    return (
+      <Pill aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        Cart {badge}
+      </Pill>
+    );
+  return (
+    <PillLink href="/order">
+      Order
+      {place === "header" && (
+        <span className="sr-only md:not-sr-only"> pickup</span>
+      )}{" "}
+      {badge}
+    </PillLink>
+  );
+}
+
 export function AddToCart({
   lines,
   name,
+  type = "add",
 }: {
   lines: CartLine[];
   name?: string;
+  type?: "add" | "addOn";
 }) {
   const { dispatch } = useCart();
   const [added, setAdded] = useState(false);
@@ -70,42 +163,12 @@ export function AddToCart({
     <Pill
       className="cart-add"
       onClick={() => {
-        for (const line of lines) dispatch({ type: "add", ...line });
+        for (const line of lines) dispatch({ type, ...line });
         setAdded(true);
       }}
     >
       {added ? "Added" : "Add"}
       {name ? <span className="sr-only"> {name}</span> : " squad order"}
     </Pill>
-  );
-}
-
-const items = loadMenu().categories.flatMap((category) => category.items);
-
-export function CartPreview() {
-  const { cart, dispatch } = useCart();
-  const lines = cartLines(cart);
-  if (!lines.length) return null;
-  return (
-    <section className="w-full max-w-xl">
-      <h2 className="text-3xl">Your cart</h2>
-      <ul>
-        {lines.map(({ itemId, qty }) => {
-          const name = items.find((item) => item.id === itemId)!.name;
-          return (
-            <li key={itemId} className="menu-row justify-between">
-              <strong>{name}</strong>
-              <Stepper
-                label={name}
-                value={qty}
-                onChange={(value) =>
-                  dispatch({ type: "setQty", itemId, qty: value })
-                }
-              />
-            </li>
-          );
-        })}
-      </ul>
-    </section>
   );
 }

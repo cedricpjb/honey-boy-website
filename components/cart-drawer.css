@@ -1,0 +1,239 @@
+html:has(#cart-drawer[open]) {
+  overflow: hidden;
+}
+#cart-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  padding: 0;
+  width: min(460px, 100%);
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-left: 2px solid var(--ink);
+  color: var(--ink);
+  background: var(--paper);
+  overscroll-behavior: contain;
+  opacity: 0;
+}
+#cart-drawer[open] {
+  opacity: 1;
+}
+#cart-drawer::backdrop {
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.drawer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: inherit;
+  padding-inline: 20px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 14px;
+  border-bottom: 2px solid var(--ink);
+}
+.drawer-head h2 {
+  font-size: 2rem;
+}
+.drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Room for focus rings. */
+  margin-inline: -6px;
+  padding-inline: 6px;
+}
+.drawer-empty {
+  display: grid;
+  gap: 16px;
+  align-content: center;
+  justify-items: start;
+  padding-block: 40px;
+}
+.cart-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--ink);
+}
+.cart-line > span {
+  display: grid;
+  min-width: 0;
+}
+.cart-line .stepper {
+  flex: none;
+}
+.dips {
+  padding-block: 14px;
+}
+.dips h3 {
+  font-size: 1.5rem;
+  color: var(--red);
+}
+.dips ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 8px;
+}
+.dips li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.dips li > span {
+  display: grid;
+  gap: 2px;
+}
+/* With room to spare, the dips stay in view above the total. */
+@media (min-height: 700px) {
+  .drawer-body:has(.dips) {
+    scroll-padding-bottom: 180px;
+  }
+  .dips {
+    position: sticky;
+    bottom: 0;
+    background: var(--paper);
+    border-top: 2px solid var(--ink);
+  }
+}
+.drawer-summary {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 2px solid var(--ink);
+}
+.subtotal {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.subtotal small {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.closed-note {
+  font-weight: 700;
+  color: var(--closed);
+}
+.drawer .checkout {
+  width: 100%;
+  min-height: 52px;
+  font-size: 1.25rem;
+}
+.drawer .checkout:disabled {
+  background: var(--paper);
+  border-color: var(--muted);
+  color: var(--muted);
+}
+.checkout-note:empty {
+  display: none;
+}
+.checkout-note a,
+.delivery a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.delivery {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-width: 768px) {
+  #cart-drawer {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: auto;
+    max-height: 92dvh;
+    border-left: 0;
+    border-top: 2px solid var(--ink);
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+  }
+  #cart-drawer[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer {
+    height: auto;
+    min-height: 0;
+  }
+}
+/* Short screens scroll the whole sheet so the list is never squeezed away. */
+@media (max-height: 560px) {
+  .drawer {
+    overflow-y: auto;
+  }
+  .drawer-body {
+    flex: none;
+    overflow: visible;
+  }
+}
+/* Fades for everyone; slides only when motion is welcome. */
+#cart-drawer,
+#cart-drawer::backdrop {
+  transition:
+    opacity var(--base) var(--ease-out),
+    overlay var(--base) allow-discrete,
+    display var(--base) allow-discrete;
+}
+#cart-drawer::backdrop {
+  opacity: 0;
+}
+#cart-drawer[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  #cart-drawer[open],
+  #cart-drawer[open]::backdrop {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #cart-drawer {
+    transform: translateX(100%);
+    transition:
+      transform var(--base) var(--ease-out),
+      opacity var(--base) var(--ease-out),
+      overlay var(--base) allow-discrete,
+      display var(--base) allow-discrete;
+  }
+  #cart-drawer[open] {
+    transform: none;
+  }
+  @starting-style {
+    #cart-drawer[open] {
+      transform: translateX(100%);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 768px) {
+  #cart-drawer {
+    transform: translateY(100%);
+  }
+  @starting-style {
+    #cart-drawer[open] {
+      transform: translateY(100%);
+    }
+  }
+}

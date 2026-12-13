@@ -29,6 +29,7 @@ test("pie and squad buttons fill the cart, which follows to the order page", asy
   await page.getByRole("button", { name: "Add squad order" }).click();
   await expect(count(page)).toHaveText("6 items in cart");
   await page.getByRole("banner").getByRole("link", { name: /order/i }).click();
+  await page.getByRole("banner").getByRole("button", { name: /cart/i }).click();
   await expect(page.getByRole("heading", { name: "Your cart" })).toBeVisible();
   await expect(
     page.getByRole("group", { name: "Whole Honey Boy" }),

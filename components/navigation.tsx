@@ -2,15 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-  type KeyboardEvent,
-} from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PillLink } from "./ui";
-import { CartCount } from "./cart";
+import { CartLink } from "./cart";
+import { trapFocus } from "./trap-focus";
 import { Bee, Slice } from "./doodles";
 
 const links = [
@@ -20,21 +15,6 @@ const links = [
   ["/story", "Our story"],
   ["#honey-club", "Honey Club"],
 ];
-
-function trapFocus(event: KeyboardEvent<HTMLDialogElement>) {
-  if (event.key !== "Tab") return;
-  const controls =
-    event.currentTarget.querySelectorAll<HTMLElement>("button, a[href]");
-  const first = controls[0],
-    last = controls[controls.length - 1];
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    first.focus();
-  }
-}
 
 function Wordmark({ name, onClick }: { name: string; onClick?: () => void }) {
   const words = name.split(" ");
@@ -100,10 +80,7 @@ export function Header({ name, children }: HeaderProps) {
             <PillLink variant="secondary" href="/find-us">
               Find us
             </PillLink>
-            <PillLink href="/order">
-              Order<span className="sr-only md:not-sr-only"> pickup</span>{" "}
-              <CartCount />
-            </PillLink>
+            <CartLink place="header" />
           </nav>
         </div>
       </header>
@@ -158,7 +135,11 @@ export function MobileBar({ children }: { children: ReactNode }) {
   }, [path]);
 
   return (
-    <nav className="bottom-bar" aria-label="Mobile shortcuts" hidden={!visible}>
+    <nav
+      className="bottom-bar"
+      aria-label="Mobile shortcuts"
+      hidden={!visible && path !== "/order"}
+    >
       {children}
     </nav>
   );

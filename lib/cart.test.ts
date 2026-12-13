@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { cartLines, cartReducer } from "./cart";
+import { cartLines, cartReducer, cartSubtotal, restoreCart } from "./cart";
 import { loadBusiness, loadMenu } from "./content";
 
 it("combines additions, sets quantities, adds dips and removes without mutating", () => {
@@ -49,4 +49,32 @@ it("merges configured add-ons by ID and allows removing a dip that sells out", (
     expect(cartReducer(cart, action, menu)).toBe(cart);
     expect(cartReducer(cart, { type: "remove", itemId }, menu)).toEqual({});
   }
+});
+
+it("restores only what can still be ordered from saved data", () => {
+  const menu = loadMenu();
+  const saved = {
+    "whole-honey-boy": 2,
+    "house-ranch": 1,
+    "garlic-knots": -3,
+    "party-pack": 1,
+    missing: 4,
+    "daily-double": "2",
+  };
+  expect(restoreCart(saved, menu)).toEqual({
+    "whole-honey-boy": 2,
+    "house-ranch": 1,
+  });
+  for (const junk of [null, 5, "cart", [1, 2], undefined]) {
+    expect(restoreCart(junk, menu)).toEqual({});
+  }
+  menu.categories
+    .flatMap(({ items }) => items)
+    .find(({ id }) => id === "whole-honey-boy")!.soldOut = true;
+  expect(restoreCart(saved, menu)).toEqual({ "house-ranch": 1 });
+});
+
+it("adds up the estimated subtotal in whole cents", () => {
+  expect(cartSubtotal({})).toBe(0);
+  expect(cartSubtotal({ "garlic-knots": 3, "house-ranch": 2 })).toBe(25.25);
 });

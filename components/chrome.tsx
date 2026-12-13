@@ -3,6 +3,7 @@ import Link from "next/link";
 import { loadBusiness, loadHours } from "@/lib/content";
 import { orderingEnabled } from "@/lib/ordering";
 import { isLive } from "@/lib/site-mode";
+import { CartLink } from "./cart";
 import { Header, MobileBar } from "./navigation";
 import { Input, Pill, PillLink, StatusPill } from "./ui";
 
@@ -79,7 +80,7 @@ export function BottomBar() {
       <PillLink variant="secondary" href="/find-us">
         Find us
       </PillLink>
-      <PillLink href="/order">Order</PillLink>
+      <CartLink place="bar" />
     </MobileBar>
   );
 }

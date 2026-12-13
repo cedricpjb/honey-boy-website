@@ -3,6 +3,8 @@ import { Bagel_Fat_One } from "next/font/google";
 import localFont from "next/font/local";
 import { loadBusiness } from "@/lib/content";
 import { CartProvider } from "@/components/cart";
+import { CartDrawer } from "@/components/cart-drawer";
+import { orderingEnabled } from "@/lib/ordering";
 import { isLive } from "@/lib/site-mode";
 import { colors } from "@/lib/theme";
 import { dur, ease } from "@/lib/motion";
@@ -43,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         style={
           {
             "--fast": `${dur.fast}s`,
+            "--base": `${dur.base}s`,
             "--ease-out": `cubic-bezier(${ease.out.join(",")})`,
           } as CSSProperties
         }
@@ -57,12 +60,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <span translate="no">{business.name}</span> site
           </div>
         )}
-        <CartProvider>
+        <CartProvider ordering={orderingEnabled}>
           <SiteHeader />
           <div className="flex flex-1 flex-col">
             {children}
             <BottomBar />
           </div>
+          <CartDrawer />
         </CartProvider>
         <Footer />
       </body>

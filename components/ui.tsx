@@ -93,7 +93,13 @@ export function MenuRow({ item, action }: { item: Item; action?: ReactNode }) {
       {item.price !== null && (
         <PriceTag price={item.price} priceFrom={item.priceFrom} />
       )}
-      {item.soldOut ? <strong>Sold out</strong> : action}
+      {item.price === null ? (
+        <strong>Ask at the counter</strong>
+      ) : item.soldOut ? (
+        <strong>Sold out</strong>
+      ) : (
+        action
+      )}
     </div>
   );
 }
