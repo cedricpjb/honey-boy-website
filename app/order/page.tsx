@@ -1,0 +1,14 @@
+import { Preview } from "@/components/preview";
+import { orderingEnabled } from "@/lib/ordering";
+
+export default function Order() {
+  return (
+    <Preview title="Order pickup">
+      <p>
+        {orderingEnabled
+          ? "This preview doesn’t accept orders. Call the shop for pickup information."
+          : "Online ordering is paused. Please order at the counter."}
+      </p>
+    </Preview>
+  );
+}

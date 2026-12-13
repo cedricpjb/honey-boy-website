@@ -16,6 +16,7 @@
 /playwright-report/
 /blob-report/
 /.playwright-cli/
+/.taste-skill/
 
 # next.js
 /.next/
