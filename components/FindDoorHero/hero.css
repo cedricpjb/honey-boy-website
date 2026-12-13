@@ -1,12 +1,12 @@
-.home[data-hero] {
-  padding-top: 0;
-}
 .door-hero {
   isolation: isolate;
   position: relative;
   display: flex;
-  flex: 1;
+  min-height: 100svh;
   padding-block: var(--header) max(24px, env(safe-area-inset-bottom));
+}
+body:has(.concept) .door-hero {
+  min-height: calc(100svh - 55px);
 }
 .door-content {
   display: grid;
@@ -236,6 +236,9 @@ body:has(.filmed) .site-header:not(.solid) :is(.menu-button, .wordmark) {
   border-radius: var(--radius-control);
 }
 @media (min-width: 769px) {
+  body:has(.concept) .door-hero {
+    min-height: calc(100svh - 34px);
+  }
   .door-hero {
     padding-bottom: max(5svh, env(safe-area-inset-bottom));
   }

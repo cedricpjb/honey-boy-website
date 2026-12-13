@@ -146,6 +146,7 @@ export function FindDoorHero({
 
   return (
     <section
+      data-hero
       className={`door-hero ${filmed ? "filmed" : "paper"} ${intro ? "intro" : "revealed"}`}
       aria-label="Find the door"
     >
@@ -188,7 +189,11 @@ export function FindDoorHero({
                 src="/video/find-us-hero-desktop.mp4"
                 type="video/mp4"
               />
-              <source src="/video/find-us-hero-mobile.mp4" type="video/mp4" onError={() => setFailed(true)} />
+              <source
+                src="/video/find-us-hero-mobile.mp4"
+                type="video/mp4"
+                onError={() => setFailed(true)}
+              />
             </video>
           )}
           <div className="ink-overlay" />

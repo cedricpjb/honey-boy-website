@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { expect, it } from "vitest";
 import { loadHours } from "./content";
-import { currentStatus, isOpenAt, nextChange } from "./hours";
+import { currentStatus, isOpenAt, nextChange, todayShifts } from "./hours";
 import { formatPrice, formatStatus } from "./format";
 
 it.each([
@@ -105,6 +105,24 @@ it("replaces dated shifts, handles consecutive closures and merges adjoining shi
   );
   expect(nextChange(new Date("2026-12-15T16:30Z"), hours)).toEqual(
     new Date("2026-12-15T18:00Z"),
+  );
+});
+
+it("lists today's Eastern shifts including carryover and dated exceptions", () => {
+  const sunday = new Date("2026-12-13T05:05Z");
+  const hours = loadHours();
+  expect(todayShifts(sunday, hours)).toEqual([
+    { start: "00:00", end: "02:00" },
+  ]);
+  hours.exceptions = [
+    { date: "2026-12-12", shifts: [{ start: "18:00", end: "00:00" }] },
+    { date: "2026-12-13", shifts: [{ start: "12:00", end: "15:00" }] },
+  ];
+  expect(todayShifts(sunday, hours)).toEqual([
+    { start: "12:00", end: "15:00" },
+  ]);
+  expect(todayShifts(new Date("2026-12-13T04:59Z"), hours)).toEqual(
+    hours.exceptions[0].shifts,
   );
 });
 

@@ -2,23 +2,29 @@ import { loadBusiness } from "@/lib/content";
 import { orderingEnabled } from "@/lib/ordering";
 import { walkthrough } from "@/lib/video";
 import { FindDoorHero } from "@/components/FindDoorHero";
+import {
+  Directions,
+  Signatures,
+  Squad,
+  Story,
+} from "@/components/home/sections";
+import "./home.css";
 
 export default function Home() {
-  const business = loadBusiness();
+  const { gameDay, address, phone } = loadBusiness();
   return (
-    <main
-      id="main"
-      tabIndex={-1}
-      data-hero
-      className="home flex flex-1 flex-col"
-    >
+    <main id="main" tabIndex={-1} className="home">
       <FindDoorHero
         {...walkthrough()}
-        venue={business.address.inside.split(" (")[0]}
-        phone={business.phone}
+        venue={address.inside.split(" (")[0]}
+        phone={phone}
         ordering={orderingEnabled}
-        gameDay={business.gameDay.enabled ? business.gameDay.message : null}
+        gameDay={gameDay.enabled ? gameDay.message : null}
       />
+      <Signatures />
+      <Squad />
+      <Story />
+      <Directions />
     </main>
   );
 }

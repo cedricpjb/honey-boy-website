@@ -1,7 +1,9 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { walkthrough } from "../lib/video";
 
 const { filmed, cues, duration } = walkthrough();
+const hero = (page: Page) =>
+  page.getByRole("region", { name: "Find the door" });
 
 for (const setting of ["reduced motion", "Save-Data"]) {
   test(`${setting} shows numbered directions without video requests`, async ({
@@ -20,9 +22,12 @@ for (const setting of ["reduced motion", "Save-Data"]) {
         }),
       );
     await page.goto("/");
-    await expect(page.getByText("Show me the way")).toBeVisible();
-    await expect(page.locator("ol")).toHaveCSS("list-style-type", "decimal");
-    await expect(page.locator("ol li")).toHaveText(
+    await expect(hero(page).getByText("Show me the way")).toBeVisible();
+    await expect(hero(page).locator("ol")).toHaveCSS(
+      "list-style-type",
+      "decimal",
+    );
+    await expect(hero(page).locator("ol li")).toHaveText(
       cues.map((cue) => cue.label),
     );
     await expect(page.locator("video")).toHaveCount(0);
@@ -87,7 +92,7 @@ test("one full pass reveals the actions and a reload remembers it", async ({
   page,
 }) => {
   await page.goto("/");
-  const way = page.getByText("Show me the way");
+  const way = hero(page).getByText("Show me the way");
   const skip = page.getByRole("button", { name: "Skip", exact: true });
   await expect(skip).toBeVisible();
   await expect(way).toHaveCount(0);
@@ -117,5 +122,5 @@ test("skip still works when storage is blocked", async ({ page }) => {
   );
   await page.goto("/");
   await page.getByRole("button", { name: "Skip", exact: true }).click();
-  await expect(page.getByText("Show me the way")).toBeVisible();
+  await expect(hero(page).getByText("Show me the way")).toBeVisible();
 });

@@ -24,3 +24,12 @@ export function formatStatus({ isOpen, nextChange }: Status) {
   if (!nextChange) return state;
   return `${state} · ${isOpen ? "Closes" : "Opens"} ${shopTime.format(nextChange)}`;
 }
+
+export function formatTime(hhmm: string) {
+  const [hours, minutes] = hhmm.split(":").map(Number);
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    hour: "numeric",
+    minute: minutes ? "2-digit" : undefined,
+  }).format(Date.UTC(2026, 0, 1, hours, minutes));
+}

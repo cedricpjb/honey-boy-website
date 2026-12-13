@@ -10,6 +10,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { PillLink } from "./ui";
+import { CartCount } from "./cart";
 import { Bee, Slice } from "./doodles";
 
 const links = [
@@ -51,11 +52,10 @@ function Wordmark({ name, onClick }: { name: string; onClick?: () => void }) {
 }
 
 type HeaderProps = {
-  cartCount: number;
   name: string;
   children: ReactNode;
 };
-export function Header({ cartCount, name, children }: HeaderProps) {
+export function Header({ name, children }: HeaderProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -102,10 +102,7 @@ export function Header({ cartCount, name, children }: HeaderProps) {
             </PillLink>
             <PillLink href="/order">
               Order<span className="sr-only md:not-sr-only"> pickup</span>{" "}
-              <span className="count numeric">{cartCount}</span>
-              <span className="sr-only">
-                {cartCount === 1 ? " item" : " items"} in cart
-              </span>
+              <CartCount />
             </PillLink>
           </nav>
         </div>

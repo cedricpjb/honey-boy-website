@@ -83,14 +83,6 @@
   }
 }
 
-.site-page {
-  display: contents;
-}
-.site-page:has(.home) {
-  display: flex;
-  flex-direction: column;
-  min-height: 100svh;
-}
 [data-hero] {
   padding-top: var(--header);
 }

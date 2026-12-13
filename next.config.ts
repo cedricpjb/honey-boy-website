@@ -8,6 +8,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
+  "frame-src https://www.google.com/maps",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

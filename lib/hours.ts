@@ -45,6 +45,25 @@ function instantAt(date: number, time: string) {
 
 export type Status = { isOpen: boolean; nextChange: Date | null };
 
+/** Local calendar day, including the tail of a shift that began yesterday. */
+export function todayShifts(at = new Date(), schedule: Hours = hours) {
+  const today = Math.floor(wallTime(at.getTime()) / day) * day;
+  function shifts(date: number) {
+    const local = new Date(date);
+    const key = local.toISOString().slice(0, 10);
+    return (
+      schedule.exceptions.find((entry) => entry.date === key)?.shifts ??
+      schedule.weekly[weekdays[local.getUTCDay()]]
+    );
+  }
+  const overnight = shifts(today - day)
+    .filter(({ start, end }) => end < start && end !== "00:00")
+    .map(({ end }) => ({ start: "00:00", end }));
+  return [...overnight, ...shifts(today)].sort((a, b) =>
+    a.start.localeCompare(b.start),
+  );
+}
+
 /** Shifts include the opening minute and exclude the closing minute.
  * An exception replaces the shifts starting on that local date. */
 export function currentStatus(

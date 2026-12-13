@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Bagel_Fat_One } from "next/font/google";
 import localFont from "next/font/local";
-import business from "@/content/business.json";
+import { loadBusiness } from "@/lib/content";
+import { CartProvider } from "@/components/cart";
 import { isLive } from "@/lib/site-mode";
 import { colors } from "@/lib/theme";
 import { dur, ease } from "@/lib/motion";
@@ -9,6 +10,7 @@ import { SiteHeader, BottomBar, Footer } from "@/components/chrome";
 import type { CSSProperties } from "react";
 import "./globals.css";
 
+const business = loadBusiness();
 const satoshi = localFont({
   src: [
     { path: "./fonts/Satoshi-Regular.woff2", weight: "400" },
@@ -49,19 +51,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <div className="site-page">
-          {!isLive && (
-            <div className="concept">
-              Concept preview by Cedric Piard-Jn Baptiste, not the official{" "}
-              <span translate="no">{business.name}</span> site
-            </div>
-          )}
+        {!isLive && (
+          <div className="concept">
+            Concept preview by Cedric Piard-Jn Baptiste, not the official{" "}
+            <span translate="no">{business.name}</span> site
+          </div>
+        )}
+        <CartProvider>
           <SiteHeader />
           <div className="flex flex-1 flex-col">
             {children}
             <BottomBar />
           </div>
-        </div>
+        </CartProvider>
         <Footer />
       </body>
     </html>

@@ -1,10 +1,13 @@
+import { formatTime } from "@/lib/format";
 import Link from "next/link";
-import business from "@/content/business.json";
-import hours from "@/content/hours.json";
+import { loadBusiness, loadHours } from "@/lib/content";
 import { orderingEnabled } from "@/lib/ordering";
 import { isLive } from "@/lib/site-mode";
 import { Header, MobileBar } from "./navigation";
 import { Input, Pill, PillLink, StatusPill } from "./ui";
+
+const business = loadBusiness();
+const hours = loadHours();
 
 function Address() {
   const { street, inside, city, region, postalCode } = business.address;
@@ -19,15 +22,6 @@ function Address() {
       <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a>
     </address>
   );
-}
-
-function formatTime(hhmm: string) {
-  const [hours, minutes] = hhmm.split(":").map(Number);
-  return new Intl.DateTimeFormat("en-US", {
-    timeZone: "UTC",
-    hour: "numeric",
-    minute: minutes ? "2-digit" : undefined,
-  }).format(Date.UTC(2026, 0, 1, hours, minutes));
 }
 
 function Hours() {
@@ -61,9 +55,9 @@ function Hours() {
   );
 }
 
-export function SiteHeader({ cartCount = 0 }: { cartCount?: number }) {
+export function SiteHeader() {
   return (
-    <Header cartCount={cartCount} name={business.name}>
+    <Header name={business.name}>
       <div className="contact">
         <Hours />
         <Address />
