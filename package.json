@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run content:check",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
@@ -11,14 +12,15 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "format": "prettier --write .",
-    "content:check": "node -e \"console.log('Stub (7.3) - content validation pending.')\"",
+    "content:check": "tsx scripts/check-content.ts",
     "video:build": "node -e \"console.log('Stub (7.4) - no video generated.')\" --"
   },
   "dependencies": {
     "motion": "^15.0.2",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
@@ -30,6 +32,7 @@
     "eslint-config-next": "16.5.1",
     "prettier": "^3.10.2",
     "tailwindcss": "4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^5.1.2"
   },

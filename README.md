@@ -22,7 +22,13 @@ For local settings, copy [.env.example](.env.example) to `.env.local`. Keep secr
 | `npm run test`                          | Run Vitest once                                                                                          |
 | `npm run e2e`                           | Run the Playwright smoke test on port 3100. Install Chromium once with `npx playwright install chromium` |
 | `npm run format`                        | Format project code with Prettier                                                                        |
-| `npm run content:check`                 | Stub until 7.3. Exits successfully without validating content                                            |
+| `npm run content:check`                 | Validate content and list outstanding confirmations and walkthrough notes. Also runs before builds       |
 | `npm run video:build -- <path-to-clip>` | Stub until 7.4. Produces no files                                                                        |
 
 Before a PR, run `npm run lint && npm run typecheck && npm run test && npm run build`. CI runs the same checks on pull requests and pushes to main. Only failed jobs attempt to upload a Vitest report. Reports expire after one day, and upload errors do not affect the job result.
+
+## Content and hours
+
+Use the typed loaders in [lib/content](lib/content/index.ts). Each file requires a nonblank source and a verification date. The walkthrough and squad estimates allow a null date while verification is pending. The validator reports each `confirm` entry and `TODO(Cedric)` note with its field path.
+
+In [hours.json](content/hours.json), each exception has a local `date` in `YYYY-MM-DD` format and a `shifts` array with the same shape as a weekday. An empty array cancels shifts starting on that date. A shift that started the previous day still runs to its scheduled end. New York opening times are inclusive and closing times are exclusive. A skipped time takes effect at the spring clock change, and a repeated time uses its first occurrence.
