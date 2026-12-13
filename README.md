@@ -1,0 +1,28 @@
+# Honey Boy Pizzeria
+
+Cedric Piard-Jn Baptiste’s concept for a Columbus slice shop. This foundation renders the name from [business content](content/business.json) with Next.js App Router, strict TypeScript and Tailwind CSS v4. Ordering and payments are not connected.
+
+## Run locally
+
+Use Node 22 and npm. Run `npm ci`, then `npm run dev` and open [localhost:3000](http://localhost:3000). No credentials are needed. See [setup](docs/SETUP.md) for accounts and [workflow](docs/workflow.md) for branches, reviews and merges.
+
+Concept mode is the default. Keep Vercel Deployment Protection enabled. The preview shows a disclaimer, blocks indexing and forces Square sandbox. Only an approved `NEXT_PUBLIC_SITE_MODE=live` build can use `SQUARE_ENVIRONMENT=production`. Missing or invalid settings keep Square in sandbox. Rebuild after changing site mode.
+
+For local settings, copy [.env.example](.env.example) to `.env.local`. Keep secrets server-side. Set `ORDERING_ENABLED=false` to pause ordering regardless of the content setting.
+
+## Commands
+
+| Command                                 | Purpose                                                                                                  |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                           | Start Next.js in development                                                                             |
+| `npm run build`                         | Build for production                                                                                     |
+| `npm run start`                         | Serve the production build                                                                               |
+| `npm run lint`                          | Check with ESLint                                                                                        |
+| `npm run typecheck`                     | Generate route types and run TypeScript                                                                  |
+| `npm run test`                          | Run Vitest once                                                                                          |
+| `npm run e2e`                           | Run the Playwright smoke test on port 3100. Install Chromium once with `npx playwright install chromium` |
+| `npm run format`                        | Format project code with Prettier                                                                        |
+| `npm run content:check`                 | Stub until 7.3. Exits successfully without validating content                                            |
+| `npm run video:build -- <path-to-clip>` | Stub until 7.4. Produces no files                                                                        |
+
+Before a PR, run `npm run lint && npm run typecheck && npm run test && npm run build`. CI runs the same checks on pull requests and pushes to main. Only failed jobs attempt to upload a Vitest report. Reports expire after one day, and upload errors do not affect the job result.

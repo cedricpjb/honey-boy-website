@@ -1,0 +1,21 @@
+@import "tailwindcss" source(none);
+@source ".";
+@source "../components";
+
+:root {
+  --ink: #151313;
+  --paper: #fff6e6;
+  --red: #c8102e;
+  --honey: #f5b82e;
+}
+
+body {
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(
+    circle,
+    rgb(21 19 19 / 4%) 1px,
+    transparent 1px
+  );
+  background-size: 6px 6px;
+}

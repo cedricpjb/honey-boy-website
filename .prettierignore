@@ -1,0 +1,10 @@
+.agents/
+.claude/
+.github/pull_request_template.md
+AGENTS.md
+CLAUDE.md
+DESIGN.md
+docs/
+content/
+skills-lock.json
+package-lock.json
