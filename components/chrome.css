@@ -218,14 +218,15 @@ address a:hover {
   justify-content: center;
   gap: 8px;
   align-items: center;
-  padding: 12px 8px calc(12px + env(safe-area-inset-bottom));
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  /* --bar is what the page reserves, so the contents must fit inside it. */
   min-height: var(--bar);
   background: var(--paper);
   border-top: 2px solid var(--ink);
 }
 .bottom-bar .pill {
   font-size: 1rem;
-  padding-inline: clamp(9px, 4vw, 24px);
+  padding-inline: clamp(9px, 2.5vw, 24px);
 }
 .bottom-bar .hours-short {
   min-width: 0;
@@ -422,8 +423,23 @@ form :is(input, textarea, button) {
   max-width: 18rem;
 }
 .bottom-bar .hours-short .status {
-  font-size: 0.8125rem;
-  padding: 4px 8px;
+  font-size: 0.75rem;
+  padding: 2px 8px;
   gap: 6px;
-  line-height: 1.35;
+  line-height: 1.25;
+}
+/* The words carry open or closed; the narrowest phones need the dot's room. */
+@media (max-width: 360px) {
+  .bottom-bar .hours-short .status {
+    padding-inline: 2px;
+  }
+  .bottom-bar .hours-short .status::before {
+    display: none;
+  }
+}
+/* Room under the last row on every page that is showing the bar. */
+@media (max-width: 768px) {
+  main:has(~ .bottom-bar:not([hidden])) {
+    padding-bottom: calc(var(--bar) + 8px);
+  }
 }

@@ -29,9 +29,6 @@
 .page #squad .home-split {
   align-items: start;
 }
-.page :is(h2, h3) {
-  scroll-margin-top: var(--header);
-}
 .page h3 {
   font-size: 1.5rem;
 }
