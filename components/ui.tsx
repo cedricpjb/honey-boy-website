@@ -43,16 +43,16 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   return <span className="eyebrow">{children}</span>;
 }
 
-const statuses = {
-  open: "Open now",
-  closed: "Closed",
-  unknown: "Call for hours",
-  paused: "Orders paused",
-};
-export function StatusPill({ status }: { status: keyof typeof statuses }) {
+export function StatusPill({
+  status,
+  children,
+}: {
+  status: "open" | "closed" | "loading";
+  children: ReactNode;
+}) {
   return (
     <span className="status" data-status={status}>
-      {statuses[status]}
+      {children}
     </span>
   );
 }

@@ -70,12 +70,12 @@ test("a closed shop disables checkout and says when it opens", async ({
   page,
 }) => {
   await visit(page, CLOSED);
-  await expect(page.getByRole("main")).toContainText("Opens Monday 5:00 PM");
+  await expect(page.getByRole("main")).toContainText("Opens Mon 5:00 PM");
   await add(page, "Garlic Knots").click();
   await cartButton(page).click();
   const checkout = drawer(page).getByRole("button", { name: "Checkout" });
   await expect(checkout).toBeDisabled();
-  await expect(checkout).toHaveAccessibleDescription(/Opens Monday 5:00 PM/);
+  await expect(checkout).toHaveAccessibleDescription(/Opens Mon 5:00\sPM/);
 });
 
 test("checkout sends only cart lines and reuses the attempt on retry", async ({

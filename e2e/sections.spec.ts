@@ -49,7 +49,9 @@ test("unconfirmed hours are not stated as fact, and the map is titled", async ({
 }) => {
   await page.goto("/");
   const main = page.getByRole("main");
-  await expect(main.getByText("Call to confirm today’s hours")).toBeVisible();
+  await expect(
+    main.locator(".directions").getByText("hours not yet confirmed"),
+  ).toBeVisible();
   await expect(main.locator("iframe")).toHaveAttribute("title", /^Map of /);
 });
 

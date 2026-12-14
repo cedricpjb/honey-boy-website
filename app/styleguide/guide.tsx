@@ -122,8 +122,8 @@ export function Guide({ items }: { items: Example[] }) {
               </Pill>
             </div>
             <div className="cluster">
-              <StatusPill status="open" />
-              <StatusPill status="closed" />
+              <StatusPill status="open">Open</StatusPill>
+              <StatusPill status="closed">Closed</StatusPill>
             </div>
           </div>
           {items[0] && (

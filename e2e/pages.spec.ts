@@ -30,7 +30,7 @@ test("find us lists every step, marks TODOs and titles the map", async ({
     route.steps.length,
   );
   await expect(main.locator(".todo").first()).toContainText("TODO");
-  await expect(main.getByText("Call to confirm hours")).toBeVisible();
+  await expect(main.locator('[data-hours-status="full"]')).toBeVisible();
   await expect(main.locator("iframe")).toHaveAttribute("title", /^Map of /);
 });
 

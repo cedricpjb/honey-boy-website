@@ -97,7 +97,7 @@ it("rejects closed and paused orders before Square", async () => {
   vi.setSystemTime(new Date("2026-12-13T18:00:00-05:00"));
   const closed = await send();
   expect(closed.status).toBe(409);
-  expect((await closed.json()).error).toContain("Opens Monday");
+  expect((await closed.json()).error).toContain("Opens Mon");
   settings.orderingEnabled = false;
   expect((await send()).status).toBe(503);
   expect(create).not.toHaveBeenCalled();

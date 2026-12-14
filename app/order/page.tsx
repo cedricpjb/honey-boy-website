@@ -30,7 +30,6 @@ export default function Order() {
       <div className="wrap order-head">
         <h1>Order pickup</h1>
         <p>Pickup at the counter inside {business.address.inside}.</p>
-        <a href={`tel:${business.phone}`}>Call {business.phoneDisplay}</a>
         <ShopStatus ordering={orderingEnabled} />
       </div>
       <OrderTabs tabs={tabs.map(({ id, label }) => ({ id, label }))} />

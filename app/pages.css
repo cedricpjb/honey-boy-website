@@ -124,13 +124,8 @@ video.walk-video {
   border: 2px solid;
   border-radius: 50%;
 }
-.directions .hours {
-  margin-bottom: 24px;
-}
-.directions .hours caption {
-  text-align: left;
-  font-size: 1.5rem;
-  margin-bottom: 8px;
+.directions .hours-block {
+  margin-block: 16px 24px;
 }
 .directions address a {
   display: inline-flex;

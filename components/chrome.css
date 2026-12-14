@@ -166,11 +166,19 @@ html:has(#site-menu[open]) {
 address {
   font-style: normal;
 }
+.hours-block {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 16px;
+}
+.hours-block > .display {
+  font-size: 1.5rem;
+}
 .hours {
   align-self: start;
   text-align: left;
 }
-.hours caption,
 footer h2 {
   text-align: left;
   font-size: 1.5rem;
@@ -214,11 +222,17 @@ address a:hover {
   font-size: 1rem;
   padding-inline: clamp(9px, 4vw, 24px);
 }
-.bottom-bar a:has(.status) {
+.bottom-bar .hours-short {
+  min-width: 0;
   min-height: 44px;
   display: grid;
-  align-items: center;
-  border-radius: var(--radius-pill);
+  justify-items: center;
+  align-content: center;
+  border-radius: var(--radius-card);
+}
+.hours-short small {
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 .bottom-bar a:hover .status {
   text-decoration: underline;
@@ -397,4 +411,14 @@ form :is(input, textarea, button) {
   to {
     opacity: 1;
   }
+}
+.bottom-bar .hours-short {
+  flex: 1 1 0;
+  max-width: 18rem;
+}
+.bottom-bar .hours-short .status {
+  font-size: 0.8125rem;
+  padding: 4px 8px;
+  gap: 6px;
+  line-height: 1.35;
 }

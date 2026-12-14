@@ -319,3 +319,9 @@ body:has(.filmed) .site-header:not(.solid) :is(.menu-button, .wordmark) {
     opacity: 0;
   }
 }
+.route-top .hours-status {
+  min-width: 0;
+}
+.route-top button {
+  flex: none;
+}

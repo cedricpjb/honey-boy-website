@@ -70,6 +70,10 @@
   min-width: 640px;
 }
 .status {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  border-radius: var(--radius-card);
   font-weight: 700;
   font-size: 0.9375rem;
   padding: 6px 12px;
@@ -78,6 +82,7 @@
   border: 2px solid;
 }
 .status::before {
+  flex: none;
   content: "";
   width: 10px;
   height: 10px;
@@ -91,11 +96,25 @@
   background: var(--honey);
   outline: 1px solid var(--ink);
 }
-.status:is([data-status="closed"], [data-status="paused"]) {
+.status[data-status="closed"] {
   color: var(--closed);
 }
-.status:is([data-status="closed"], [data-status="paused"])::before {
+.status[data-status="closed"]::before {
   background: currentColor;
+}
+.hours-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.hours-status a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .price {
   margin-left: auto;

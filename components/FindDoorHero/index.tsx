@@ -17,7 +17,8 @@ import {
 } from "motion/react";
 import { dur, ease } from "@/lib/motion";
 import type { Cue } from "@/lib/walkthrough";
-import { PillLink, StatusPill } from "../ui";
+import { HoursStatus } from "../hours-status";
+import { PillLink } from "../ui";
 import { Sketch } from "./Sketch";
 import "./hero.css";
 
@@ -67,7 +68,6 @@ type Props = {
   filmed: boolean;
   unconfirmed: boolean;
   venue: string;
-  phone: string;
   ordering: boolean;
   gameDay: string | null;
 };
@@ -78,7 +78,6 @@ export function FindDoorHero({
   filmed,
   unconfirmed,
   venue,
-  phone,
   ordering,
   gameDay,
 }: Props) {
@@ -209,13 +208,7 @@ export function FindDoorHero({
       )}
       <div className="door-content wrap">
         <div className="route-top">
-          {ordering ? (
-            <a href={`tel:${phone}`}>
-              <StatusPill status="unknown" />
-            </a>
-          ) : (
-            <StatusPill status="paused" />
-          )}
+          <HoursStatus />
           {intro && (
             <button ref={skip} type="button" onClick={reveal}>
               Skip{" "}

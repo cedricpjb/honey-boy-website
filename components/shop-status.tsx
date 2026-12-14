@@ -1,14 +1,11 @@
 "use client";
 
 import { useId, type ReactNode } from "react";
-import { loadHours } from "@/lib/content";
-import { formatStatus } from "@/lib/format";
 import { currentStatus } from "@/lib/hours";
+import { HoursStatus } from "./hours-status";
 import { useNow } from "./use-now";
 
-const unconfirmed = Boolean(loadHours().confirm);
-
-/** Says why ordering is unavailable, including the next opening time. */
+/** Hours status, plus why ordering is unavailable. */
 export function ShopStatus({
   ordering,
   children,
@@ -16,24 +13,21 @@ export function ShopStatus({
   ordering: boolean;
   children?: (canOrder: boolean, describedBy?: string) => ReactNode;
 }) {
-  const id = useId();
+  const hoursId = useId();
+  const pausedId = useId();
   const now = useNow();
-  const status = now && currentStatus(now);
-  const message = !ordering
-    ? "Online ordering is paused. Please order at the counter."
-    : status && !status.isOpen
-      ? // formatStatus labels unconfirmed hours as estimates.
-        formatStatus(status) + (unconfirmed ? ". Call to confirm." : "")
-      : null;
+  const isOpen = now && currentStatus(now).isOpen;
+  const reason = !ordering ? pausedId : isOpen === false ? hoursId : undefined;
 
   return (
     <>
-      {message && (
-        <p id={id} className="closed-note">
-          {message}
+      <HoursStatus id={hoursId} />
+      {!ordering && (
+        <p id={pausedId} className="closed-note">
+          Online ordering is paused. Please order at the counter.
         </p>
       )}
-      {children?.(Boolean(status) && !message, message ? id : undefined)}
+      {children?.(Boolean(now) && !reason, reason)}
     </>
   );
 }

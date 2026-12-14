@@ -26,7 +26,7 @@ it("carries Saturday into Sunday and then skips to Monday", () => {
   const sunday = new Date("2026-12-13T07:00Z");
   expect(nextChange(sunday)).toEqual(new Date("2026-12-14T22:00Z"));
   expect(formatStatus(currentStatus(sunday))).toBe(
-    "Estimated hours · Closed · Opens Monday 5:00 PM",
+    "Closed · Opens Mon 5:00\u00a0PM · hours not yet confirmed",
   );
 });
 

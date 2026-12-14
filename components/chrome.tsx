@@ -2,12 +2,12 @@ import { DeliveryLink } from "./delivery-link";
 import { formatTime } from "@/lib/format";
 import Link from "next/link";
 import { loadBusiness, loadHours } from "@/lib/content";
-import { orderingEnabled } from "@/lib/ordering";
 import { isLive } from "@/lib/site-mode";
 import { CartLink } from "./cart";
 import { Header, MobileBar } from "./navigation";
+import { HoursStatus } from "./hours-status";
 import { HoneyClub } from "./pages/honey-club";
-import { PillLink, StatusPill } from "./ui";
+import { PillLink } from "./ui";
 
 const business = loadBusiness();
 const hours = loadHours();
@@ -29,32 +29,31 @@ function Address() {
 
 export function Hours() {
   return (
-    <table className="hours">
-      <caption className="display">Hours</caption>
-      <tbody>
-        {hours.confirm ? (
-          <tr>
-            <td>Call to confirm hours</td>
-          </tr>
-        ) : (
-          Object.entries(hours.weekly).map(([day, shifts]) => (
-            <tr key={day}>
-              <th scope="row">{day}</th>
-              <td>
-                {shifts.length
-                  ? shifts.map(({ start, end }) => (
-                      <div key={start}>
-                        <time dateTime={start}>{formatTime(start)}</time> –{" "}
-                        <time dateTime={end}>{formatTime(end)}</time>
-                      </div>
-                    ))
-                  : "Closed"}
-              </td>
-            </tr>
-          ))
-        )}
-      </tbody>
-    </table>
+    <div className="hours-block">
+      <p className="display">Hours</p>
+      <HoursStatus call={false} />
+      {!hours.confirm && (
+        <table className="hours">
+          <tbody>
+            {Object.entries(hours.weekly).map(([day, shifts]) => (
+              <tr key={day}>
+                <th scope="row">{day}</th>
+                <td>
+                  {shifts.length
+                    ? shifts.map(({ start, end }) => (
+                        <div key={start}>
+                          <time dateTime={start}>{formatTime(start)}</time> –{" "}
+                          <time dateTime={end}>{formatTime(end)}</time>
+                        </div>
+                      ))
+                    : "Closed"}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
   );
 }
 
@@ -72,13 +71,7 @@ export function SiteHeader() {
 export function BottomBar() {
   return (
     <MobileBar>
-      {orderingEnabled ? (
-        <a href={`tel:${business.phone}`}>
-          <StatusPill status="unknown" />
-        </a>
-      ) : (
-        <StatusPill status="paused" />
-      )}
+      <HoursStatus short />
       <PillLink variant="secondary" href="/find-us">
         Find us
       </PillLink>

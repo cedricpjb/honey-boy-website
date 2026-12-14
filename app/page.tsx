@@ -19,7 +19,7 @@ export const metadata = pageMetadata(
 );
 
 export default function Home() {
-  const { gameDay, address, phone } = shop;
+  const { gameDay, address } = shop;
   return (
     <main id="main" tabIndex={-1} className="home">
       <script
@@ -31,7 +31,6 @@ export default function Home() {
       <FindDoorHero
         {...walkthrough()}
         venue={address.inside.split(" (")[0]}
-        phone={phone}
         ordering={orderingEnabled}
         gameDay={gameDay.enabled ? gameDay.message : null}
       />
