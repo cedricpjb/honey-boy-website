@@ -29,8 +29,19 @@
   background: var(--ink);
   color: var(--paper);
 }
-.pill:disabled {
-  text-decoration: line-through;
+.pill:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.cart-add {
+  display: inline-grid;
+  place-items: center;
+}
+.add-label {
+  grid-area: 1 / 1;
+}
+.add-label[data-hidden] {
+  visibility: hidden;
 }
 .sticker {
   overflow-wrap: anywhere;
@@ -197,7 +208,7 @@
   font-weight: 700;
 }
 @media (hover: hover) {
-  .pill:not(:disabled):hover {
+  .pill:not(:disabled, [aria-disabled="true"]):hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -211,7 +222,7 @@
   .doodle {
     transition: transform var(--fast) var(--ease-out);
   }
-  .pill:not(:disabled):active {
+  .pill:not(:disabled, [aria-disabled="true"]):active {
     transform: scale(0.97);
   }
   @media (hover: hover) {

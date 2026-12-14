@@ -86,9 +86,14 @@
   font: 700 0.875rem/1 var(--satoshi);
   background: var(--white);
   color: var(--ink);
-  padding: 4px;
-  min-width: 22px;
-  border-radius: var(--radius-pill);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-variant-numeric: tabular-nums;
+  border-radius: 50%;
   margin-top: 3px;
 }
 .site-header.solid {

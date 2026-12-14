@@ -5,7 +5,8 @@ import { currentStatus } from "@/lib/hours";
 import { HoursStatus } from "./hours-status";
 import { useNow } from "./use-now";
 
-/** Hours status, plus why ordering is unavailable. */
+/** Hours status, plus why ordering is unavailable. A control passed as
+ * children sits above them, so the reason reads underneath it. */
 export function ShopStatus({
   ordering,
   children,
@@ -21,13 +22,13 @@ export function ShopStatus({
 
   return (
     <>
+      {children?.(Boolean(now) && !reason, reason)}
       <HoursStatus id={hoursId} />
       {!ordering && (
         <p id={pausedId} className="closed-note">
           Online ordering is paused. Please order at the counter.
         </p>
       )}
-      {children?.(Boolean(now) && !reason, reason)}
     </>
   );
 }

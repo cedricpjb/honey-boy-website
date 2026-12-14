@@ -103,11 +103,23 @@ function useCount() {
   return cartLines(useCart().cart).reduce((sum, line) => sum + line.qty, 0);
 }
 
+/** Fixed-size circle: two digits read "9+", screen readers get the real count. */
+export function CountBadge({ count }: { count: number }) {
+  return count > 9 ? (
+    <>
+      <span aria-hidden="true">9+</span>
+      <span className="sr-only">{count}</span>
+    </>
+  ) : (
+    count
+  );
+}
+
 export function CartCount() {
   const count = useCount();
   return (
     <span className="count numeric" role="status" aria-atomic="true">
-      {count}
+      <CountBadge count={count} />
       <span className="sr-only">
         {count === 1 ? " item" : " items"} in cart
       </span>
@@ -125,7 +137,11 @@ export function CartLink({ place }: { place: "header" | "bar" }) {
     place === "header" ? (
       <CartCount />
     ) : (
-      count > 0 && <span className="count numeric">{count}</span>
+      count > 0 && (
+        <span className="count numeric">
+          <CountBadge count={count} />
+        </span>
+      )
     );
 
   if (onMenu)
@@ -157,24 +173,43 @@ export function AddToCart({
   type?: "add" | "addOn";
 }) {
   const { dispatch } = useCart();
-  const [added, setAdded] = useState(false);
+  // Counts taps, so another tap restarts the confirmation.
+  const [taps, setTaps] = useState(0);
+  const added = taps > 0;
   useEffect(() => {
-    if (!added) return;
-    const timeout = setTimeout(() => setAdded(false), 1600);
+    if (!taps) return;
+    const timeout = setTimeout(() => setTaps(0), 1000);
     return () => clearTimeout(timeout);
-  }, [added]);
+  }, [taps]);
+  const target = name ? (
+    <span className="sr-only"> {name}</span>
+  ) : (
+    " squad order"
+  );
 
+  // The live region sits beside the button: the drawer is modal, so a region
+  // outside it would not be announced.
   return (
-    <Pill
-      className="cart-add"
-      onClick={() => {
-        onAdd?.();
-        for (const line of lines) dispatch({ type, ...line });
-        setAdded(true);
-      }}
-    >
-      {added ? "Added" : "Add"}
-      {name ? <span className="sr-only"> {name}</span> : " squad order"}
-    </Pill>
+    <>
+      <Pill
+        className="cart-add"
+        onClick={() => {
+          onAdd?.();
+          for (const line of lines) dispatch({ type, ...line });
+          setTaps((n) => n + 1);
+        }}
+      >
+        {/* Both labels share one cell, so the button never changes size. */}
+        <span className="add-label" data-hidden={added || undefined}>
+          Add{target}
+        </span>
+        <span className="add-label" data-hidden={!added || undefined}>
+          Added{target}
+        </span>
+      </Pill>
+      <span className="sr-only" aria-live="polite">
+        {added ? `${name ?? "Squad order"} added to cart` : ""}
+      </span>
+    </>
   );
 }

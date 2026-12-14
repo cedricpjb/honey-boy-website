@@ -31,6 +31,9 @@ export default function Order() {
       </div>
       <OrderTabs tabs={tabs.map(({ id, label }) => ({ id, label }))} />
       <div className="wrap order-menu">
+        {categories.some((c) => c.items.some((item) => item.priceFrom)) && (
+          <p className="price-note">+ means toppings add to this price</p>
+        )}
         {tabs.map(({ id, label, from }) => (
           <section key={id} id={id} aria-labelledby={`${id}-title`}>
             <h2 id={`${id}-title`}>{label}</h2>

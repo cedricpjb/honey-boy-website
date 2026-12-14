@@ -84,10 +84,7 @@ export function CartDrawer() {
                       <span>
                         <strong>{item.name}</strong>
                         <span className="numeric">
-                          {formatPrice(
-                            cartSubtotal({ [itemId]: qty }),
-                            item.priceFrom,
-                          )}
+                          {formatPrice(cartSubtotal({ [itemId]: qty }))}
                         </span>
                       </span>
                       <Stepper
@@ -216,9 +213,10 @@ function Summary({ subtotal }: { subtotal: number }) {
         {(canOrder, describedBy) => (
           <Pill
             className="checkout"
-            disabled={!canOrder || busy}
+            // Not `disabled`: it stays focusable, so the reason can be heard.
+            aria-disabled={!canOrder || busy}
             aria-describedby={describedBy}
-            onClick={checkout}
+            onClick={canOrder && !busy ? checkout : undefined}
           >
             {busy ? "Opening Square…" : "Checkout"}
           </Pill>

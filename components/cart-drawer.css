@@ -138,10 +138,9 @@ html:has(#cart-drawer[open]) {
   min-height: 52px;
   font-size: 1.25rem;
 }
-.drawer .checkout:disabled {
-  background: var(--paper);
-  border-color: var(--muted);
-  color: var(--muted);
+/* Faded, but a keyboard user can still see where they are. */
+.drawer .checkout[aria-disabled="true"]:focus-visible {
+  opacity: 0.8;
 }
 .checkout-note:empty {
   display: none;

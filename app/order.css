@@ -79,6 +79,11 @@ html:has(.order-page) {
     padding-inline: 7px;
   }
 }
+.price-note {
+  padding-top: 20px;
+  color: var(--muted);
+  font-weight: 700;
+}
 .order-menu h2 {
   font-size: clamp(2rem, 4vw, 3.5rem);
   padding-top: 40px;
