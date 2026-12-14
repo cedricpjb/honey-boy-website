@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { count } from "@/lib/analytics";
 import {
   useCallback,
   useEffect,
@@ -96,7 +97,13 @@ export function FindDoorHero({
   const ready = preference !== "loading";
   const intro = !still && !finished && preference !== "return";
 
+  const headline = useRef<HTMLHeadingElement>(null);
+  const skip = useRef<HTMLButtonElement>(null);
   function reveal() {
+    if (document.activeElement === skip.current)
+      requestAnimationFrame(() =>
+        headline.current?.focus({ preventScroll: true }),
+      );
     setFinished(true);
     try {
       localStorage.setItem(visitKey, "1");
@@ -139,6 +146,7 @@ export function FindDoorHero({
   }, [ready, still, paused, intro, duration, time, sync]);
 
   function replay() {
+    count("hero_replay");
     sync(0);
     if (video.current) video.current.currentTime = 0;
     setPaused(false);
@@ -209,7 +217,7 @@ export function FindDoorHero({
             <StatusPill status="paused" />
           )}
           {intro && (
-            <button type="button" onClick={reveal}>
+            <button ref={skip} type="button" onClick={reveal}>
               Skip{" "}
               <svg aria-hidden="true" viewBox="0 0 20 20">
                 <path d="m4 4 8 6-8 6ZM16 3v14" />
@@ -236,7 +244,7 @@ export function FindDoorHero({
                 {gameDay}
               </PillLink>
             )}
-            <h1>
+            <h1 tabIndex={-1} ref={headline}>
               <span>New York slices.</span> <span>Hot honey.</span>{" "}
               <span>
                 Inside <bdi translate="no">{venue}</bdi>.

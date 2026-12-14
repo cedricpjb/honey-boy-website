@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { count } from "@/lib/analytics";
+import { useEffect, useRef, useState } from "react";
 import { recommend } from "@/lib/squad";
 import type { CartLine } from "@/lib/cart";
 import { loadMenu, loadSquad } from "@/lib/content";
@@ -11,7 +12,7 @@ const items = loadMenu().categories.flatMap((category) => category.items);
 
 const { slicesPerPersonDefault } = loadSquad();
 
-function AddOrder({ lines }: { lines: CartLine[] }) {
+function AddOrder({ lines, onAdd }: { lines: CartLine[]; onAdd: () => void }) {
   const { dispatch } = useCart();
   const [added, setAdded] = useState(false);
   useEffect(() => {
@@ -23,6 +24,7 @@ function AddOrder({ lines }: { lines: CartLine[] }) {
   return (
     <Pill
       onClick={() => {
+        onAdd();
         for (const line of lines) dispatch({ type: "add", ...line });
         setAdded(true);
       }}
@@ -40,6 +42,13 @@ export function Builder({
   enabled: boolean;
   full?: boolean;
 }) {
+  // Count the first deliberate interaction, including adding the default order.
+  const used = useRef(false);
+  function markUsed() {
+    if (used.current) return;
+    used.current = true;
+    count("squad_builder_used");
+  }
   const [people, setPeople] = useState(8);
   const [slices, setSlices] = useState(slicesPerPersonDefault);
   const { lines, math } = recommend(people, slices);
@@ -51,7 +60,10 @@ export function Builder({
           value={people}
           min={1}
           label="headcount"
-          onChange={setPeople}
+          onChange={(value) => {
+            markUsed();
+            setPeople(value);
+          }}
         />
       </div>
       {full && (
@@ -61,7 +73,10 @@ export function Builder({
             value={slices}
             min={1}
             label="slices per person"
-            onChange={setSlices}
+            onChange={(value) => {
+              markUsed();
+              setSlices(value);
+            }}
           />
         </div>
       )}
@@ -79,9 +94,13 @@ export function Builder({
       {enabled ? (
         lines.length > 0 &&
         (full ? (
-          <AddOrder key={`${people}-${slices}`} lines={lines} />
+          <AddOrder
+            key={`${people}-${slices}`}
+            lines={lines}
+            onAdd={markUsed}
+          />
         ) : (
-          <AddToCart key={people} lines={lines} />
+          <AddToCart key={people} lines={lines} onAdd={markUsed} />
         ))
       ) : (
         <strong>Online ordering is paused.</strong>

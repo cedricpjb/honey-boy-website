@@ -143,6 +143,10 @@
   gap: 6px;
   min-width: 0;
 }
+.field:focus-within label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .field label {
   font-weight: 700;
 }

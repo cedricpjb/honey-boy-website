@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { AddToCart } from "@/components/cart";
 import { OrderTabs } from "@/components/order-tabs";
 import { ShopStatus } from "@/components/shop-status";
@@ -18,9 +18,11 @@ const tabs = [
   { id: "sides", label: "Sides & dips", from: ["sides", "extras"] },
 ];
 
-export const metadata: Metadata = {
-  title: `Order pickup · ${business.name}`,
-};
+export const metadata = pageMetadata(
+  "/order",
+  "Order pickup",
+  `Browse the menu, choose pies and dips, and order pickup inside ${business.address.inside}.`,
+);
 
 export default function Order() {
   return (

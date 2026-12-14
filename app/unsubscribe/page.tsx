@@ -3,6 +3,7 @@ import { UnsubscribeForm } from "./unsubscribe-form";
 
 export const metadata = {
   title: "Leave Honey Club",
+  description: "Stop Honey Club emails and texts.",
   robots: { index: false, follow: false },
 };
 

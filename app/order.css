@@ -16,6 +16,9 @@ html:has(.order-page) {
   font-size: clamp(2.75rem, 7vw, 6rem);
   color: var(--red);
 }
+.order-head a:hover {
+  text-decoration-thickness: 3px;
+}
 .order-head a {
   display: inline-flex;
   align-items: center;

@@ -1,5 +1,7 @@
 "use client";
 
+import { count } from "@/lib/analytics";
+import { DeliveryLink } from "./delivery-link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { available, cartLines, cartSubtotal } from "@/lib/cart";
@@ -141,7 +143,10 @@ export function CartDrawer() {
           </>
         )}
         <p className="delivery">
-          Want delivery? <a href={business.links.doordash}>We’re on DoorDash</a>
+          Want delivery?{" "}
+          <DeliveryLink href={business.links.doordash}>
+            We’re on DoorDash
+          </DeliveryLink>
         </p>
       </div>
     </dialog>
@@ -164,6 +169,7 @@ function Summary({ subtotal }: { subtotal: number }) {
   }, [open]);
 
   async function checkout() {
+    count("checkout_started");
     setBusy(true);
     setError("");
     const controller = new AbortController();

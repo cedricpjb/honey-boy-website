@@ -1,7 +1,12 @@
+import { pageMetadata } from "@/lib/seo";
 import { Preview } from "@/components/preview";
 import { isLive } from "@/lib/site-mode";
 
-export const metadata = { title: "Privacy" };
+export const metadata = pageMetadata(
+  "/privacy",
+  "Privacy",
+  "How group requests, Honey Club signups and anonymous counts work, and how to ask about your information.",
+);
 
 export default function Privacy() {
   return (
@@ -28,6 +33,15 @@ export default function Privacy() {
           number, the wording you agreed to and when you agreed. Use the
           unsubscribe link in an email to stop both. We keep a record of your
           choice so a repeat signup won’t put you back on the list.
+        </p>
+      </section>
+      <section>
+        <h2 className="mb-2 text-2xl">Site activity</h2>
+        <p>
+          Vercel Web Analytics counts visits to public pages without cookies. We
+          keep monthly totals for walkthrough replays, Squad Builder uses,
+          checkout starts and DoorDash clicks. These counts don’t include your
+          contact details, cart, order number or a history of your visits.
         </p>
       </section>
       <section>

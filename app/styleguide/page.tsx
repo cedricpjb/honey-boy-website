@@ -8,16 +8,19 @@ import "./styleguide.css";
 const shrikhand = Shrikhand({
   weight: "400",
   subsets: ["latin"],
+  preload: false,
   variable: "--shrikhand",
 });
 const bowlby = Bowlby_One({
   weight: "400",
   subsets: ["latin"],
+  preload: false,
   variable: "--bowlby",
 });
 
 export const metadata: Metadata = {
   title: `Styleguide · ${business.name}`,
+  description: "Preview the site’s type, colors and controls.",
   robots: { index: false, follow: false },
 };
 

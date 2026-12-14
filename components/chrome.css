@@ -280,6 +280,11 @@ footer {
   flex-shrink: 0;
   accent-color: var(--honey);
 }
+/* Keep keyboard targets clear of sticky chrome, even on short screens. */
+main :is(button, a, select),
+footer a {
+  scroll-margin-block: 12px;
+}
 form :is(input, textarea, button) {
   scroll-margin-block: calc(var(--header) + 16px) calc(var(--bar) + 16px);
 }

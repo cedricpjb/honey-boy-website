@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Bee, HighSt, HoneyDipper, Pie, Slice } from "@/components/doodles";
 import { Builder } from "@/components/home/builder";
 import { GroupRequestForm } from "@/components/pages/group-request-form";
@@ -13,9 +13,11 @@ import "../pages.css";
 
 const business = loadBusiness();
 
-export const metadata: Metadata = {
-  title: `Squad orders & catering · ${business.name}`,
-};
+export const metadata = pageMetadata(
+  "/groups",
+  "Squad orders & catering",
+  `Pick a headcount, build a pizza order and send a group or catering request to ${business.name}.`,
+);
 
 const groups = [
   ["Greek life", Pie],
@@ -70,7 +72,10 @@ export default function Groups() {
             {isLive
               ? "Tell us what you’re planning. Pickup needs confirmation."
               : "Try the form with sample details only. This demo saves your request without sending it to the shop. Call for a real order."}{" "}
-            <Link className="underline" href="/privacy">
+            <Link
+              className="inline-flex min-h-11 items-center underline hover:decoration-2"
+              href="/privacy"
+            >
               How we use your details
             </Link>
           </p>

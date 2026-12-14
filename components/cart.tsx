@@ -149,9 +149,11 @@ export function AddToCart({
   lines,
   name,
   type = "add",
+  onAdd,
 }: {
   lines: CartLine[];
   name?: string;
+  onAdd?: () => void;
   type?: "add" | "addOn";
 }) {
   const { dispatch } = useCart();
@@ -166,6 +168,7 @@ export function AddToCart({
     <Pill
       className="cart-add"
       onClick={() => {
+        onAdd?.();
         for (const line of lines) dispatch({ type, ...line });
         setAdded(true);
       }}

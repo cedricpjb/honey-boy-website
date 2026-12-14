@@ -124,11 +124,15 @@ export function Header({ name, children }: HeaderProps) {
 
 export function MobileBar({ children }: { children: ReactNode }) {
   const path = usePathname();
-  const [visible, setVisible] = useState(false);
+  const [shownOn, setShownOn] = useState<string | null>(null);
   useEffect(() => {
     const hero = document.querySelector("[data-hero]");
     const observer = new IntersectionObserver(([entry]) => {
-      setVisible(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0);
+      setShownOn(
+        !entry.isIntersecting && entry.boundingClientRect.bottom <= 0
+          ? path
+          : null,
+      );
     });
     if (hero) observer.observe(hero);
     return () => observer.disconnect();
@@ -138,7 +142,7 @@ export function MobileBar({ children }: { children: ReactNode }) {
     <nav
       className="bottom-bar"
       aria-label="Mobile shortcuts"
-      hidden={!visible && path !== "/order"}
+      hidden={shownOn !== path && path !== "/order"}
     >
       {children}
     </nav>

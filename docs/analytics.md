@@ -1,0 +1,12 @@
+# Anonymous counts and the monthly report
+
+Keep concept and live projects separate. Set `SITE_URL` at build time for canonical links, sitemap and share images. The deployment host is the fallback. Until the landscape video poster is present, link previews use a still of the site’s own reduced-motion door illustration. Keep the preview protected and blocked from indexing.
+
+1. After the forms migration, apply [action counts](../supabase/migrations/20261214010000_action_counts.sql) to the intended Supabase project. The existing server-only Supabase settings are required. No public grants or RLS policies. The database increments one of four monthly counters in a single transaction.
+2. Enable [Web Analytics](https://vercel.com/docs/analytics/quickstart) for the Vercel project. On a protected preview check that a public navigation sends a page view with the bare public path. Never use a customer order or a real unsubscribe token to test. Check that private pages, query strings and fragments do not appear in traffic. Local builds omit the Vercel script.
+3. For the report CLI only, set `VERCEL_PROJECT_ID`, a scoped `VERCEL_TOKEN` and, for team projects, `VERCEL_TEAM_ID`. Keep these outside source control. Use the [daily aggregate endpoint](https://vercel.com/docs/analytics/web-analytics-api) within the plan’s reporting window. If access is missing or the query fails, the report labels traffic unavailable and still prints Supabase totals.
+4. Run `npx tsx scripts/report.ts 2026-12` from the project root, replacing the example month. Use the same project and UTC calendar month when comparing the report with the dashboard. Daily visitors are summed, so a person returning tomorrow can count again. Missing database access stops the report.
+
+**Counting rules** · Replay counts a tap, including keyboard activation. Squad Builder counts the first adjustment or add per mounted builder. Checkout starts count enabled checkout attempts, including retries. DoorDash counts clicks in the drawer and footer. These totals measure actions, not paid orders. Group requests and Honey Club signups are new rows created that month, including members who later left. Only totals are returned.
+
+Custom requests omit cookies and referrers. Only the action name is accepted. A temporary in-memory limit of 30 requests per minute per source per instance reduces spam. No source addresses go into the reporting table. A failed count never blocks navigation or checkout. Counts can be lower with blockers or connectivity issues.

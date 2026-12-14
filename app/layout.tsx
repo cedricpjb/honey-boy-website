@@ -1,3 +1,5 @@
+import { PageViews } from "@/components/page-views";
+import { origin } from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
 import { Bagel_Fat_One } from "next/font/google";
 import localFont from "next/font/local";
@@ -28,8 +30,10 @@ const bagel = Bagel_Fat_One({
 });
 
 export const metadata: Metadata = {
+  metadataBase: origin,
   title: business.name,
   description: business.tagline,
+  referrer: "no-referrer",
   robots: { index: isLive, follow: isLive },
 };
 
@@ -55,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {!isLive && (
-          <div className="concept">
+          <div className="concept" role="region" aria-label="Site preview">
             Concept preview by Cedric Piard-Jn Baptiste, not the official{" "}
             <span translate="no">{business.name}</span> site
           </div>
@@ -69,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CartDrawer />
         </CartProvider>
         <Footer />
+        {process.env.VERCEL === "1" && <PageViews />}
       </body>
     </html>
   );

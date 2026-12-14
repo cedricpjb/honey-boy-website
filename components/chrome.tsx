@@ -1,3 +1,4 @@
+import { DeliveryLink } from "./delivery-link";
 import { formatTime } from "@/lib/format";
 import Link from "next/link";
 import { loadBusiness, loadHours } from "@/lib/content";
@@ -109,7 +110,9 @@ export function Footer() {
           {!isLive && <span>Concept by Cedric Piard-Jn Baptiste</span>}
           {instagram && <a href={instagram}>Instagram</a>}
           {tiktok && <a href={tiktok}>TikTok</a>}
-          {doordash && <a href={doordash}>Delivery on DoorDash</a>}
+          {doordash && (
+            <DeliveryLink href={doordash}>Delivery on DoorDash</DeliveryLink>
+          )}
           <Link href="/privacy">Privacy</Link>
         </div>
       </div>

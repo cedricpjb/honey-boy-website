@@ -107,7 +107,9 @@
     overscroll-behavior: none;
   }
 }
-:focus-visible {
+/* Native date and time subfields can take focus inside the input. */
+:focus-visible,
+input:is([type="date"], [type="time"]):focus-within {
   box-shadow: 0 0 0 2px var(--ink);
   outline: 3px solid var(--honey);
   outline-offset: 2px;

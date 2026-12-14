@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Bee, HoneyDipper } from "@/components/doodles";
 import { Eyebrow, PhotoTile } from "@/components/ui";
 import { loadBusiness } from "@/lib/content";
@@ -6,7 +6,11 @@ import "../pages.css";
 
 const business = loadBusiness();
 
-export const metadata: Metadata = { title: `Our story · ${business.name}` };
+export const metadata = pageMetadata(
+  "/story",
+  "Our story",
+  `Meet the brothers behind ${business.name} and see where the shop opened in ${business.address.city}.`,
+);
 
 const opened = new Intl.DateTimeFormat("en-US", {
   dateStyle: "long",

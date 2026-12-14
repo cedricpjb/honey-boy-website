@@ -11,7 +11,7 @@ export function reply(status = 200, body: object = { ok: status === 200 }) {
   });
 }
 
-async function readInput(request: Request) {
+export async function readInput(request: Request) {
   const reader = request.body?.getReader();
   if (!reader) return null;
   const chunks: Uint8Array[] = [];

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { existsSync } from "node:fs";
 import { Hours } from "@/components/chrome";
@@ -12,7 +12,11 @@ import "../pages.css";
 
 const business = loadBusiness();
 
-export const metadata: Metadata = { title: `Find us · ${business.name}` };
+export const metadata = pageMetadata(
+  "/find-us",
+  "Find us",
+  `Find the counter inside ${business.address.inside} at ${business.address.street}, ${business.address.city}. Get directions and check hours.`,
+);
 
 export default function FindUs() {
   const route = loadFindUs();

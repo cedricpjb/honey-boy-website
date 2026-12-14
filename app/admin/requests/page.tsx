@@ -4,6 +4,7 @@ import { RequestViewer } from "./viewer";
 
 export const metadata = {
   title: "Group requests",
+  description: "Password-protected group request viewer for the private demo.",
   robots: { index: false, follow: false },
 };
 

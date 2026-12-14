@@ -19,6 +19,7 @@ const pickup = new Intl.DateTimeFormat("en-US", {
 
 export const metadata = {
   title: `Pickup details · ${business.name}`,
+  description: "Check your pickup confirmation and directions to the counter.",
   robots: { index: false, follow: false },
   referrer: "no-referrer" as const,
 };
@@ -33,7 +34,7 @@ export default async function Confirmed({
   if (result?.kind !== "paid") {
     const retry = result?.kind === "pending" || result?.kind === "unavailable";
     return (
-      <main id="main" tabIndex={-1} className="wrap preview">
+      <main id="main" tabIndex={-1} data-hero className="wrap preview">
         <Eyebrow>Square sandbox</Eyebrow>
         <h1>
           {retry
@@ -63,7 +64,7 @@ export default async function Confirmed({
   }
 
   return (
-    <main id="main" tabIndex={-1} className="wrap receipt">
+    <main id="main" tabIndex={-1} data-hero className="wrap receipt">
       <ClearCart id={result.checkoutId} />
       <section aria-labelledby="confirmation">
         <Eyebrow>Square sandbox · Test payment</Eyebrow>
