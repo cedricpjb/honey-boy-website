@@ -6,11 +6,14 @@ import {
   shopToday,
   type GroupField,
 } from "@/lib/group-request";
+import { Honeypot, useFormPost } from "./form-post";
+import { isLive } from "@/lib/site-mode";
 import { Input, Pill, Textarea } from "../ui";
 
-/** The form posts from queue entry 7.9; until then nothing leaves the page. */
 export function GroupRequestForm({ timeZone }: { timeZone: string }) {
   const [errors, setErrors] = useState<Partial<Record<GroupField, string>>>({});
+
+  const { post, busy, message, clear } = useFormPost();
 
   function field(name: GroupField) {
     function check(value: string) {
@@ -35,7 +38,37 @@ export function GroupRequestForm({ timeZone }: { timeZone: string }) {
       className="request sticker"
       aria-labelledby="request-heading"
       noValidate
-      onSubmit={(event) => event.preventDefault()}
+      method="post"
+      onChange={clear}
+      onSubmit={async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const { website, ...fields } = Object.fromEntries(new FormData(form));
+        const result = groupRequestSchema(shopToday(timeZone)).safeParse(
+          fields,
+        );
+        if (!result.success) {
+          const issues: Partial<Record<GroupField, string>> = {};
+          for (const issue of result.error.issues)
+            issues[issue.path[0] as GroupField] ??= issue.message;
+          setErrors(issues);
+          const first = form.elements.namedItem(Object.keys(issues)[0]);
+          if (first instanceof HTMLElement) first.focus();
+          return;
+        }
+        setErrors({});
+        if (
+          await post(
+            "/api/groups",
+            { ...result.data, website },
+            isLive
+              ? "Thanks! We have your request. Pickup isn’t confirmed yet."
+              : "Demo request saved. No order was placed or sent to the shop.",
+            "Check the pickup date and your contact details, then try again.",
+          )
+        )
+          form.reset();
+      }}
     >
       <Input label="Name" autoComplete="name" required {...field("name")} />
       <Input
@@ -87,19 +120,13 @@ export function GroupRequestForm({ timeZone }: { timeZone: string }) {
         rows={4}
         {...field("notes")}
       />
-      {/* Honeypot: people never see it, form-filling bots do. */}
-      <div className="honeypot" aria-hidden="true">
-        <label htmlFor="request-website">Website</label>
-        <input
-          id="request-website"
-          name="website"
-          tabIndex={-1}
-          autoComplete="off"
-        />
-      </div>
-      <Pill type="submit" disabled>
-        Opens with the full site
+      <Honeypot id="request-website" />
+      <Pill type="submit" disabled={busy}>
+        {busy ? "Saving…" : "Send request"}
       </Pill>
+      <div className="request-message" role="status">
+        {message}
+      </div>
     </form>
   );
 }

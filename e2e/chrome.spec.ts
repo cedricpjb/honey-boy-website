@@ -24,9 +24,11 @@ test("the menu traps Tab, closes on Escape and returns focus", async ({
   await expect(dialog).not.toBeVisible();
   await expect(page.locator("#honey-club")).toBeInViewport();
   await expect(
-    page.getByRole("contentinfo").getByRole("textbox"),
-  ).toBeDisabled();
-  await expect(page.getByRole("button", { name: "Join" })).toBeDisabled();
+    page
+      .getByRole("contentinfo")
+      .getByRole("textbox", { name: "Email address" }),
+  ).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Join" })).toBeEnabled();
 });
 
 test("the styleguide stays private and switches all display faces", async ({

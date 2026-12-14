@@ -58,7 +58,7 @@ test("the squad builder recalculates and fills the cart", async ({ page }) => {
   );
 });
 
-test("the request form shows errors by the field and cannot send", async ({
+test("the request form shows errors by the field and focuses the first invalid field", async ({
   page,
 }) => {
   await page.goto("/groups");
@@ -69,9 +69,8 @@ test("the request form shows errors by the field and cannot send", async ({
   await expect(email).toHaveAccessibleDescription(/Enter an email address/);
   await email.fill("sam@example.com");
   await expect(email).not.toHaveAttribute("aria-invalid");
-  await expect(
-    form.getByRole("button", { name: "Opens with the full site" }),
-  ).toBeDisabled();
+  await form.getByRole("button", { name: "Send request" }).click();
+  await expect(form.getByLabel("Name")).toBeFocused();
   await expect(form.locator('input[name="website"]')).toHaveAttribute(
     "tabindex",
     "-1",

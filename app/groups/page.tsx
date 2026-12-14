@@ -5,6 +5,8 @@ import { GroupRequestForm } from "@/components/pages/group-request-form";
 import { Todo } from "@/components/pages/todo";
 import { PillLink, StickerCard } from "@/components/ui";
 import { loadBusiness, loadHours } from "@/lib/content";
+import Link from "next/link";
+import { isLive } from "@/lib/site-mode";
 import { orderingEnabled } from "@/lib/ordering";
 import "../home.css";
 import "../pages.css";
@@ -65,7 +67,12 @@ export default function Groups() {
         <div>
           <h2 id="request-heading">Group &amp; catering requests</h2>
           <p>
-            Online requests aren’t open yet. Call to ask about a group order.
+            {isLive
+              ? "Tell us what you’re planning. Pickup needs confirmation."
+              : "Try the form with sample details only. This demo saves your request without sending it to the shop. Call for a real order."}{" "}
+            <Link className="underline" href="/privacy">
+              How we use your details
+            </Link>
           </p>
           <p>
             <a className="pill pill-secondary" href={`tel:${business.phone}`}>

@@ -220,12 +220,12 @@ video.walk-video {
   color: var(--muted);
   border-color: var(--muted);
 }
-.honeypot {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+.request-message {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+.request-message:empty {
+  display: none;
 }
 @media (min-width: 640px) {
   .steps,

@@ -5,7 +5,8 @@ import { orderingEnabled } from "@/lib/ordering";
 import { isLive } from "@/lib/site-mode";
 import { CartLink } from "./cart";
 import { Header, MobileBar } from "./navigation";
-import { Input, Pill, PillLink, StatusPill } from "./ui";
+import { HoneyClub } from "./pages/honey-club";
+import { PillLink, StatusPill } from "./ui";
 
 const business = loadBusiness();
 const hours = loadHours();
@@ -93,20 +94,7 @@ export function Footer() {
         <div className="footer-grid">
           <section id="honey-club" tabIndex={-1}>
             <h2>Honey Club</h2>
-            <div className="club-field">
-              <Input
-                label="Email address"
-                name="email"
-                type="email"
-                autoComplete="email"
-                disabled
-                placeholder="you@example.com…"
-                spellCheck={false}
-                aria-describedby="club-note"
-              />
-              <Pill disabled>Join</Pill>
-            </div>
-            <p id="club-note">Signups are coming soon.</p>
+            <HoneyClub />
           </section>
           <Hours />
           <section>
