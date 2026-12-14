@@ -22,7 +22,11 @@ test("lists the four categories and never sells an unpriced item", async ({
   await visit(page);
   await expect(
     page.getByRole("navigation", { name: "Menu categories" }).getByRole("link"),
-  ).toHaveText(["Slices", "Whole pies", "Party packs", "Sides & dips"]);
+  ).toHaveText(["Whole pies", "Slices", "Party packs", "Sides & dips"]);
+  await expect(page.getByRole("link", { name: "Whole pies" })).toHaveAttribute(
+    "aria-current",
+    "location",
+  );
   const slices = page.locator("#slices");
   await expect(slices.getByText("Ask at the counter")).toHaveCount(4);
   await expect(slices.getByRole("button")).toHaveCount(0);

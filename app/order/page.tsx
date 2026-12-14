@@ -2,21 +2,18 @@ import { pageMetadata } from "@/lib/seo";
 import { AddToCart } from "@/components/cart";
 import { OrderTabs } from "@/components/order-tabs";
 import { ShopStatus } from "@/components/shop-status";
+import { SlicesNote } from "@/components/slices-note";
 import { MenuRow } from "@/components/ui";
 import { available } from "@/lib/cart";
 import { loadBusiness, loadMenu } from "@/lib/content";
 import { orderingEnabled } from "@/lib/ordering";
+import { orderTabs } from "@/lib/order-tabs";
 import "../order.css";
 
 const business = loadBusiness();
-const { categories } = loadMenu();
-
-const tabs = [
-  { id: "slices", label: "Slices", from: ["slices"] },
-  { id: "whole-pies", label: "Whole pies", from: ["whole-pies"] },
-  { id: "party-packs", label: "Party packs", from: ["party-packs"] },
-  { id: "sides", label: "Sides & dips", from: ["sides", "extras"] },
-];
+const menu = loadMenu();
+const { categories } = menu;
+const tabs = orderTabs(menu);
 
 export const metadata = pageMetadata(
   "/order",
@@ -37,6 +34,7 @@ export default function Order() {
         {tabs.map(({ id, label, from }) => (
           <section key={id} id={id} aria-labelledby={`${id}-title`}>
             <h2 id={`${id}-title`}>{label}</h2>
+            {id === "slices" && <SlicesNote menu={menu} />}
             <ul>
               {from
                 .flatMap(

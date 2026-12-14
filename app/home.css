@@ -103,6 +103,15 @@
   padding-block: 18px;
   font-size: clamp(1.35rem, 2.5vw, 2.5rem);
 }
+.slice-strip a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .slice-strip svg {
   width: clamp(60px, 6vw, 90px);
   flex: none;

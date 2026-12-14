@@ -83,6 +83,19 @@ html:has(.order-page) {
   font-size: clamp(2rem, 4vw, 3.5rem);
   padding-top: 40px;
 }
+.slices-note {
+  margin-top: 16px;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+.slices-note a {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .order-menu .menu-row {
   flex-wrap: nowrap;
 }

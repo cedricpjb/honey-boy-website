@@ -11,7 +11,7 @@ test("home sections follow the DESIGN.md order", async ({ page }) => {
     "Find us",
   ]);
   await expect(
-    page.getByText("Call to ask about tonight’s slices"),
+    page.getByText("Tonight’s slices: ask what’s left"),
   ).toBeVisible();
   await expect(
     page.getByText("The Adkins brothers' story goes here, written with them"),

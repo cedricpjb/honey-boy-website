@@ -62,7 +62,7 @@ function SignaturePie({ item }: { item: MenuItem }) {
 export function Signatures() {
   // While any slice is unconfirmed, "sold out" would be a guess, not a fact.
   const status = slices.some((item) => item.confirm)
-    ? "Call to ask about tonight’s slices"
+    ? "Tonight’s slices: ask what’s left"
     : slices.some(available)
       ? "Slices are on"
       : pies.some(available)
@@ -87,7 +87,12 @@ export function Signatures() {
       <div className="slice-strip">
         <div className="wrap">
           <Slice />
-          <p className="display">{status}</p>
+          <div>
+            <p className="display">{status}</p>
+            {!slices.some(available) && (
+              <a href={`tel:${business.phone}`}>Call {business.phoneDisplay}</a>
+            )}
+          </div>
         </div>
       </div>
     </>
