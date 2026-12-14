@@ -78,14 +78,27 @@ test("a closed shop disables checkout and says when it opens", async ({
   await expect(checkout).toHaveAccessibleDescription(/Opens Monday 5:00 PM/);
 });
 
-test("an open shop enables checkout and says online payment isn’t ready", async ({
+test("checkout sends only cart lines and reuses the attempt on retry", async ({
   page,
 }) => {
+  const keys: string[] = [];
+  await page.route("**/api/checkout", async (route) => {
+    const request = route.request();
+    expect(request.postDataJSON()).toEqual({
+      lines: [{ itemId: "garlic-knots", qty: 1 }],
+    });
+    keys.push(request.headers()["idempotency-key"]);
+    await route.fulfill({ status: 502, json: { error: "Please retry." } });
+  });
   await visit(page);
   await add(page, "Garlic Knots").click();
   await cartButton(page).click();
   await drawer(page).getByRole("button", { name: "Checkout" }).click();
-  await expect(drawer(page)).toContainText("Online checkout isn’t ready yet");
+  await expect(drawer(page)).toContainText("Please retry.");
+  await drawer(page).getByRole("button", { name: "Checkout" }).click();
+  await expect.poll(() => keys.length).toBe(2);
+  expect(keys[0]).toBeTruthy();
+  expect(keys[0]).toBe(keys[1]);
 });
 
 test("the drawer works by keyboard alone", async ({ page }) => {

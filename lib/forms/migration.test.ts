@@ -9,6 +9,9 @@ beforeAll(async () => {
     "create role anon; create role authenticated; create role service_role bypassrls;",
   );
   await db.exec(
+    readFileSync("supabase/migrations/20261213235000_sandbox_orders.sql", "utf8"),
+  );
+  await db.exec(
     readFileSync("supabase/migrations/20261214001000_forms.sql", "utf8"),
   );
 }, 30000);
@@ -16,7 +19,7 @@ afterAll(async () => {
   await db.close();
 });
 
-it.each(["group_requests", "honey_club", "form_limits"])(
+it.each(["orders", "group_requests", "honey_club", "form_limits"])(
   "enforces RLS and no public access on %s",
   async (table) => {
     const result = await db.query(

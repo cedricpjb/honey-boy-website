@@ -22,12 +22,14 @@ import { Pill, PillLink } from "./ui";
 
 export const CART_KEY = "honeyboy.cart";
 
-type StoreAction = CartAction | { type: "restore"; saved: Cart };
+type UserAction = CartAction | { type: "clear" };
+type StoreAction = UserAction | { type: "restore"; saved: Cart };
 
 // Nothing is written back until storage has been read.
 type Store = { cart: Cart; ready: boolean };
 
 function store({ cart, ready }: Store, action: StoreAction): Store {
+  if (action.type === "clear") return { cart: {}, ready };
   // Merging keeps anything added before storage was read.
   return action.type === "restore"
     ? { cart: { ...action.saved, ...cart }, ready: true }
@@ -44,7 +46,8 @@ function parseCart(value: string | null) {
 
 const CartContext = createContext<{
   cart: Cart;
-  dispatch: Dispatch<CartAction>;
+  dispatch: Dispatch<UserAction>;
+  ready: boolean;
   ordering: boolean;
   open: boolean;
   setOpen: (open: boolean) => void;
@@ -90,7 +93,7 @@ export function CartProvider({
   }, [cart, ready]);
 
   return (
-    <CartContext value={{ cart, dispatch, ordering, open, setOpen }}>
+    <CartContext value={{ cart, dispatch, ready, ordering, open, setOpen }}>
       {children}
     </CartContext>
   );

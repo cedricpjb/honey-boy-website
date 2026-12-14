@@ -13,17 +13,22 @@
     "e2e": "playwright test",
     "format": "prettier --write .",
     "content:check": "tsx scripts/check-content.ts",
-    "video:build": "tsx scripts/video/build.ts"
+    "video:build": "tsx scripts/video/build.ts",
+    "square:seed": "tsx scripts/square/seed-sandbox.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "motion": "^15.0.2",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "square": "^46.1.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",
+    "@next/env": "^16.5.1",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "^22",

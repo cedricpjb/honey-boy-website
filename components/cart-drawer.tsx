@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { available, cartLines, cartSubtotal } from "@/lib/cart";
+import { checkoutAttempt } from "@/lib/checkout-attempt";
 import { loadBusiness, loadMenu } from "@/lib/content";
 import { formatPrice } from "@/lib/format";
 import { AddToCart, useCart } from "./cart";
@@ -133,7 +134,10 @@ export function CartDrawer() {
                 </section>
               )}
             </div>
-            <Summary subtotal={cartSubtotal(cart)} />
+            <Summary
+              key={JSON.stringify(lines)}
+              subtotal={cartSubtotal(cart)}
+            />
           </>
         )}
         <p className="delivery">
@@ -145,8 +149,54 @@ export function CartDrawer() {
 }
 
 function Summary({ subtotal }: { subtotal: number }) {
-  const { ordering } = useCart();
-  const [asked, setAsked] = useState(false);
+  const { ordering, cart, open } = useCart();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const pending = useRef<AbortController | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    const reset = () => setBusy(false);
+    window.addEventListener("pageshow", reset);
+    return () => {
+      pending.current?.abort();
+      window.removeEventListener("pageshow", reset);
+    };
+  }, [open]);
+
+  async function checkout() {
+    setBusy(true);
+    setError("");
+    const controller = new AbortController();
+    pending.current = controller;
+    try {
+      const response = await fetch("/api/checkout", {
+        signal: controller.signal,
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": checkoutAttempt(cart),
+        },
+        body: JSON.stringify({ lines: cartLines(cart) }),
+      });
+      const result = await response.json();
+      if (controller.signal.aborted) {
+        setBusy(false);
+        return;
+      }
+      if (response.ok && typeof result.url === "string") {
+        window.location.assign(result.url);
+        return;
+      } else {
+        setError(result.error ?? "Please try again.");
+      }
+    } catch {
+      if (!controller.signal.aborted)
+        setError(
+          "Couldn’t reach checkout. Check your connection and try again.",
+        );
+    }
+    setBusy(false);
+  }
 
   return (
     <div className="drawer-summary">
@@ -160,23 +210,16 @@ function Summary({ subtotal }: { subtotal: number }) {
         {(canOrder, describedBy) => (
           <Pill
             className="checkout"
-            disabled={!canOrder}
+            disabled={!canOrder || busy}
             aria-describedby={describedBy}
-            onClick={() => setAsked(true)}
+            onClick={checkout}
           >
-            Checkout
+            {busy ? "Opening Square…" : "Checkout"}
           </Pill>
         )}
       </ShopStatus>
-      {/* Square checkout arrives with queue entry 7.7. */}
       <p role="status" className="checkout-note">
-        {asked && (
-          <>
-            Online checkout isn’t ready yet. Call{" "}
-            <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a> to
-            order.
-          </>
-        )}
+        {error || "Square sandbox · No real charges or pickup"}
       </p>
     </div>
   );
