@@ -26,9 +26,9 @@ test("find us lists every step, marks TODOs and titles the map", async ({
   const main = page.getByRole("main");
   for (const { label } of route.steps)
     await expect(main.getByRole("heading", { name: label })).toBeVisible();
-  await expect(main.getByText(/Landmark photo \d placeholder/)).toHaveCount(
-    route.steps.length,
-  );
+  await expect(
+    main.getByRole("img", { name: /^Landmark for step/ }),
+  ).toHaveCount(route.steps.filter(({ photo }) => photo).length);
   await expect(main.locator(".todo").first()).toContainText("TODO");
   await expect(main.locator('[data-hours-status="full"]')).toBeVisible();
   await expect(main.locator("iframe")).toHaveAttribute("title", /^Map of /);
