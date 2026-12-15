@@ -20,7 +20,7 @@ function encode(...args: string[]) {
   );
   if (result.status !== 0)
     throw new Error(
-      "FFmpeg failed. Check the clip and encoder support (libx264, AAC and libaom-av1).",
+      "FFmpeg failed. Check the clip and encoder support (libx264 and libaom-av1).",
     );
 }
 
@@ -63,12 +63,14 @@ function build(input: string) {
       "Use a 30–90 second take with all step and hero times inside the clip.",
     );
   }
-  const audio = streams.some((s) => s.codec_type === "audio");
   const out = resolve("public/video");
   mkdirSync(out, { recursive: true });
   const temp = mkdtempSync(join(out, ".encode-"));
   const file = (suffix: string) => join(temp, "find-us-" + suffix);
   const h264 = [
+    "-map",
+    "0:v:0",
+    "-an",
     "-c:v",
     "libx264",
     "-pix_fmt",
@@ -85,11 +87,6 @@ function build(input: string) {
     encode(
       "-i",
       clip,
-      ...(audio ? [] : ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]),
-      "-map",
-      "0:v:0",
-      "-map",
-      audio ? "0:a:0" : "1:a:0",
       "-t",
       String(seconds),
       "-vf",
@@ -97,10 +94,6 @@ function build(input: string) {
       ...h264,
       "-crf",
       "21",
-      "-c:a",
-      "aac",
-      "-b:a",
-      "128k",
       file("full.mp4"),
     );
     for (const [name, filter] of [
@@ -115,7 +108,6 @@ function build(input: string) {
         String(end - start),
         "-i",
         clip,
-        "-an",
         "-vf",
         `setpts=(PTS-STARTPTS)/${speed},fps=30,${filter}`,
         ...h264,
