@@ -1,16 +1,47 @@
 {
   "summary": "Honey Boy is inside Eupouria at 1568 N. High St. Walk into Eupouria and look for the Honey Boy counter.",
   "steps": [
-    { "n": 1, "label": "On High St, look for Eupouria", "detail": "TODO(Cedric): the landmark people see from the sidewalk", "videoStart": null, "videoEnd": null, "photo": null },
-    { "n": 2, "label": "Head in through the front door", "detail": "TODO(Cedric): what the door looks like", "videoStart": null, "videoEnd": null, "photo": null },
-    { "n": 3, "label": "Find the Honey Boy counter", "detail": "TODO(Cedric): which way to turn once inside", "videoStart": null, "videoEnd": null, "photo": null },
-    { "n": 4, "label": "Order and grab your pie", "detail": "TODO(Cedric): where pickup orders wait", "videoStart": null, "videoEnd": null, "photo": null }
+    {
+      "n": 1,
+      "label": "Follow the Gateway walkway",
+      "detail": "On N High St, look for the tall red GATEWAY sign by the COTA bus stop.",
+      "videoStart": 0,
+      "videoEnd": 16,
+      "photo": "/photos/find-us/gateway.jpg"
+    },
+    {
+      "n": 2,
+      "label": "Enter Eupouria",
+      "detail": "Follow the Gateway walkway to Eupouria’s lit sign and glass garage doors. Look for the Honey Boy chalkboard that says “Order inside Eupouria”.",
+      "videoStart": 16,
+      "videoEnd": 21.5,
+      "photo": "/photos/find-us/eupouria.jpg"
+    },
+    {
+      "n": 3,
+      "label": "Walk to the back of the bar",
+      "detail": "Head through the bar toward the Honey Boy menu screen on the back wall.",
+      "videoStart": 21.5,
+      "videoEnd": 26.5,
+      "photo": "/photos/find-us/inside.jpg"
+    },
+    {
+      "n": 4,
+      "label": "Order at the Honey Boy counter",
+      "detail": "Order at the counter by the menu screen, or scan the Square QR code on the “NYC style slices” sign by the door.",
+      "videoStart": 26.5,
+      "videoEnd": 30,
+      "photo": "/photos/find-us/counter.jpg"
+    }
   ],
-  "parking": "TODO(Cedric): nearest garage or street parking, confirmed on site",
-  "transit": "TODO(Cedric): nearest bus stop on High St",
+  "parking": "The Gateway parking garage is at the end of the walkway behind Eupouria.",
+  "transit": "The COTA stop is on N High St at the Gateway. The sign shows stop 1298 (please confirm).",
   "accessibility": "TODO(Cedric): steps, ramp, door, confirmed on site",
-  "heroClip": { "start": null, "end": null },
-  "confirm": "Every step is a placeholder until Cedric films the route and the owners approve the wording.",
-  "source": "Cedric's walkthrough (not filmed yet)",
+  "heroClip": {
+    "start": 14,
+    "end": 29
+  },
+  "confirm": "These directions are placeholders until the owners approve the wording and confirm the stop number.",
+  "source": "Cedric’s December 14, 2026 walkthrough",
   "verifiedOn": null
 }

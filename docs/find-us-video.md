@@ -24,7 +24,7 @@ A screen that blocks the site while a video plays makes people wait, slows the f
 | File | Use | Spec |
 | --- | --- | --- |
 | `public/video/find-us-hero-mobile.mp4` | hero on phones | 720x1280 (9:16), 10–15 s, H.264, no audio, about 2–3 MB, `faststart` |
-| `public/video/find-us-hero-desktop.mp4` | hero on wide screens | 1280x720 (16:9, centre-cropped deliberately, never stretched), same length |
+| `public/video/find-us-hero-desktop.mp4` | hero on wide screens | 1280x720 (16:9, centred horizontally, framed high for the signs, never stretched), same length |
 | `public/video/find-us-full.mp4` | `/find-us` page | 1080x1920 or 720x1280, 30–90 s, H.264 + AAC, with `find-us.vtt` captions |
 | `public/video/find-us-poster.avif` (+ `.jpg`) | poster and reduced-motion fallback | the entrance door, both aspect ratios |
 

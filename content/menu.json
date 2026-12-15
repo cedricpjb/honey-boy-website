@@ -27,7 +27,7 @@
       "name": "Whole pies",
       "items": [
         { "id": "whole-honey-boy", "name": "Whole Honey Boy Pie", "description": "The namesake. Red sauce, Grande cheese and jalapeños, finished with ricotta dollops and Mike's Hot Honey drizzle.", "price": 35.00, "priceFrom": true, "doordashPrice": 40.95, "signature": true },
-        { "id": "whole-og-pepperoni", "name": "Whole OG Pepperoni", "description": "Cup n char pepperoni over melted cheese and bright red sauce. The classic.", "price": 33.00, "priceFrom": true, "doordashPrice": 38.61, "signature": true },
+        { "id": "whole-og-pepperoni", "name": "Whole OG Pepperoni", "photo": { "path": "/photos/menu/og-pepperoni.jpg", "alt": "Whole pepperoni pie with curled pepperoni cups, melted cheese and a browned crust in a pizza box." }, "description": "Cup n char pepperoni over melted cheese and bright red sauce. The classic.", "price": 33.00, "priceFrom": true, "doordashPrice": 38.61, "signature": true },
         { "id": "whole-cheese-basil", "name": "Whole Cheese + Basil", "description": "Supa classic pie. Red sauce, Grande cheese, fresh torn basil and shaved parmesan.", "price": 29.00, "priceFrom": true, "doordashPrice": 33.93, "signature": true }
       ]
     },

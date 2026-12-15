@@ -78,8 +78,9 @@ function build(input: string) {
     "-map_metadata",
     "-1",
   ];
-  const crop = (w: number, h: number) =>
-    `scale=trunc(ih*dar/2)*2:ih,setsar=1,scale=${w}:${h}:force_original_aspect_ratio=increase:force_divisible_by=2,crop=${w}:${h}:(iw-ow)/2:(ih-oh)/2,setsar=1`;
+  // The December walk has storefronts and menu screens above the midline.
+  const crop = (w: number, h: number, vertical = 0.5) =>
+    `scale=trunc(ih*dar/2)*2:ih,setsar=1,scale=${w}:${h}:force_original_aspect_ratio=increase:force_divisible_by=2,crop=${w}:${h}:(iw-ow)/2:(ih-oh)*${vertical},setsar=1`;
   try {
     encode(
       "-i",
@@ -104,7 +105,7 @@ function build(input: string) {
     );
     for (const [name, filter] of [
       ["mobile", crop(720, 1280)],
-      ["desktop", crop(1280, 720)],
+      ["desktop", crop(1280, 720, 0.25)],
     ]) {
       const rate = Math.round(20000 / duration) + "k";
       encode(

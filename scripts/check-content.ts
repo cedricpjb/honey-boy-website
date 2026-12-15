@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { schemas } from "../lib/content/schemas";
 
 let warnings = 0;
@@ -24,6 +24,18 @@ for (const [name, schema] of Object.entries(schemas)) {
     const input: unknown = JSON.parse(readFileSync(file, "utf8"));
     reportNotes(input, file);
     const result = schema.safeParse(input);
+    if (result.success && "categories" in result.data) {
+      for (const { items } of result.data.categories) {
+        for (const { photo, id } of items) {
+          if (photo && !existsSync(`public${photo.path}`)) {
+            console.error(
+              `Error: ${file}: missing photo for ${id}: ${photo.path}`,
+            );
+            errors++;
+          }
+        }
+      }
+    }
     if (!result.success) {
       for (const issue of result.error.issues) {
         console.error(

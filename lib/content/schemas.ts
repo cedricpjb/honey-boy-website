@@ -97,6 +97,12 @@ const itemSchema = z
     doordashPrice: price.optional(),
     soldOut: z.boolean().optional(),
     signature: z.boolean().optional(),
+    photo: z
+      .strictObject({
+        path: z.string().regex(/^\/photos\/menu\/[a-z0-9-]+\.(jpg|avif)$/),
+        alt: text,
+      })
+      .optional(),
     confirm: text.optional(),
   })
   .refine(
