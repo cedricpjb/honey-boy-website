@@ -44,6 +44,14 @@
   min-height: clamp(160px, 15vw, 212px);
   overflow: hidden;
 }
+.pie-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+}
 .featured .photo-slot {
   min-height: clamp(200px, 19vw, 278px);
   padding-top: 24px;

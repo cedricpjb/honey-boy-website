@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import menu from "@/content/menu.json";
@@ -82,13 +83,24 @@ type Item = {
   price: number | null;
   priceFrom?: boolean;
   soldOut?: boolean;
+  photo?: { path: string; alt: string };
 };
 export function MenuRow({ item, action }: { item: Item; action?: ReactNode }) {
   return (
     <div className="menu-row">
-      <div>
-        <strong>{item.name}</strong>
-        {item.description && <p>{item.description}</p>}
+      <div className={item.photo ? "with-photo" : undefined}>
+        {item.photo && (
+          <Image
+            src={item.photo.path}
+            alt={item.photo.alt}
+            width={96}
+            height={96}
+          />
+        )}
+        <div>
+          <strong>{item.name}</strong>
+          {item.description && <p>{item.description}</p>}
+        </div>
       </div>
       {item.price !== null && (
         <PriceTag price={item.price} priceFrom={item.priceFrom} />

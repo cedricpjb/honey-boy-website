@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   loadBusiness,
   loadFindUs,
@@ -28,19 +29,30 @@ function SignaturePie({ item }: { item: MenuItem }) {
   const featured = item.id === "whole-honey-boy";
   return (
     <StickerCard className={featured ? "pie-card featured" : "pie-card"}>
-      <div className="photo-slot paper" aria-hidden="true">
-        {featured ? (
-          <>
-            <HoneyDrip />
-            <HoneyDipper />
-          </>
-        ) : item.id === "whole-og-pepperoni" ? (
-          <Pie />
-        ) : (
-          <Slice />
-        )}
-        <Eyebrow>Pie photo placeholder</Eyebrow>
-      </div>
+      {item.photo ? (
+        <Image
+          className="pie-photo"
+          src={item.photo.path}
+          alt={item.photo.alt}
+          width={1200}
+          height={900}
+          sizes="(min-width: 960px) 30vw, (min-width: 640px) 45vw, 90vw"
+        />
+      ) : (
+        <div className="photo-slot paper" aria-hidden="true">
+          {featured ? (
+            <>
+              <HoneyDrip />
+              <HoneyDipper />
+            </>
+          ) : item.id === "whole-og-pepperoni" ? (
+            <Pie />
+          ) : (
+            <Slice />
+          )}
+          <Eyebrow>Pie photo placeholder</Eyebrow>
+        </div>
+      )}
       <h3>{item.name}</h3>
       {!item.confirm && item.description && <p>{item.description}</p>}
       <div className="pie-actions">

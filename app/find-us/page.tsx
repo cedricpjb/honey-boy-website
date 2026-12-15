@@ -12,6 +12,18 @@ import "../pages.css";
 
 const business = loadBusiness();
 
+// Extra things to spot along the way, beside the step whose text mentions them.
+const sightings: Record<number, { src: string; alt: string }> = {
+  2: {
+    src: "/photos/find-us/chalkboard.jpg",
+    alt: "Honey Boy chalkboard sign reading “Order inside Eupouria”",
+  },
+  4: {
+    src: "/photos/find-us/qr-sign.jpg",
+    alt: "Honey Boy sign reading “NYC style slices, order here or inside” with a QR code",
+  },
+};
+
 export const metadata = pageMetadata(
   "/find-us",
   "Find us",
@@ -72,8 +84,8 @@ export default function FindUs() {
                 <Image
                   src={photo}
                   alt={`Landmark for step ${n}: ${label}`}
-                  width={640}
-                  height={480}
+                  width={900}
+                  height={1200}
                   sizes="(min-width: 640px) 320px, 90vw"
                 />
               ) : (
@@ -86,6 +98,19 @@ export default function FindUs() {
                 {label}
               </h3>
               <Todo text={detail} />
+              {sightings[n] && (
+                <figure className="sighting">
+                  <Image
+                    src={sightings[n].src}
+                    alt={sightings[n].alt}
+                    width={96}
+                    height={128}
+                  />
+                  <figcaption>
+                    <Eyebrow>You’ll see this</Eyebrow>
+                  </figcaption>
+                </figure>
+              )}
             </li>
           ))}
         </ol>

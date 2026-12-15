@@ -143,6 +143,20 @@
 .menu-row > div:first-child {
   flex: 1 1 18rem;
 }
+.menu-row > .with-photo {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.with-photo img {
+  flex: none;
+  width: clamp(80px, 22vw, 96px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-control);
+}
 .menu-row p {
   color: var(--muted);
 }
