@@ -24,7 +24,6 @@ import "./hero.css";
 
 const visitKey = "hb:walkthrough-seen";
 const reduced = "(prefers-reduced-motion: reduce)";
-const wide = "(min-width: 769px)";
 
 function network() {
   return (
@@ -157,55 +156,7 @@ export function FindDoorHero({
       className={`door-hero ${filmed ? "filmed" : "paper"} ${intro ? "intro" : "revealed"}`}
       aria-label="Find the door"
     >
-      {filmed && (
-        <>
-          <picture>
-            <source
-              media={wide}
-              type="image/avif"
-              srcSet="/video/find-us-poster-desktop.avif"
-            />
-            <source media={wide} srcSet="/video/find-us-poster-desktop.jpg" />
-            <source type="image/avif" srcSet="/video/find-us-poster.avif" />
-            <Image
-              unoptimized
-              fetchPriority="high"
-              loading="eager"
-              src="/video/find-us-poster.jpg"
-              alt={`Entrance to ${venue}`}
-              fill
-            />
-          </picture>
-          {ready && !still && (
-            <video
-              ref={video}
-              autoPlay
-              muted
-              playsInline
-              loop={!intro}
-              aria-hidden="true"
-              onTimeUpdate={(event) => sync(event.currentTarget.currentTime)}
-              onSeeked={(event) => sync(event.currentTarget.currentTime)}
-              onEnded={reveal}
-              onError={(event) => {
-                if (event.target === event.currentTarget) setFailed(true);
-              }}
-            >
-              <source
-                media={wide}
-                src="/video/find-us-hero-desktop.mp4"
-                type="video/mp4"
-              />
-              <source
-                src="/video/find-us-hero-mobile.mp4"
-                type="video/mp4"
-                onError={() => setFailed(true)}
-              />
-            </video>
-          )}
-          <div className="ink-overlay" />
-        </>
-      )}
+      {filmed && <div className="ink-overlay" />}
       <div className="door-content wrap">
         <div className="route-top">
           <HoursStatus />
@@ -256,59 +207,98 @@ export function FindDoorHero({
             )}
           </motion.div>
         </div>
-        <div className="route-bottom">
-          {filmed && unconfirmed && (
-            <p className="eyebrow">Placeholder directions</p>
+        <div className="door-card">
+          {filmed && (
+            <div className="door-media">
+              <picture>
+                <source type="image/avif" srcSet="/video/find-us-poster.avif" />
+                <Image
+                  unoptimized
+                  fetchPriority="high"
+                  loading="eager"
+                  src="/video/find-us-poster.jpg"
+                  alt={`Entrance to ${venue}`}
+                  fill
+                />
+              </picture>
+              {ready && !still && (
+                <video
+                  ref={video}
+                  autoPlay
+                  muted
+                  playsInline
+                  loop={!intro}
+                  aria-hidden="true"
+                  onTimeUpdate={(event) =>
+                    sync(event.currentTarget.currentTime)
+                  }
+                  onSeeked={(event) => sync(event.currentTarget.currentTime)}
+                  onEnded={reveal}
+                  onError={() => setFailed(true)}
+                >
+                  <source
+                    src="/video/find-us-hero-mobile.mp4"
+                    type="video/mp4"
+                    onError={() => setFailed(true)}
+                  />
+                </video>
+              )}
+            </div>
           )}
-          <ol
-            className={still ? "route-steps" : "sr-only"}
-            aria-label="Directions"
-          >
-            {cues.map((cue) => (
-              <li key={cue.n}>{cue.label}</li>
-            ))}
-          </ol>
-          {!still && (
-            <>
-              <div className="route-row">
-                <p className="route-caption" aria-hidden="true">
-                  <span className="display">{cues[step].n}</span>
-                  <span key={step}>{cues[step].label}</span>
-                </p>
-                <div className="route-controls">
-                  <button type="button" onClick={() => setPaused(!paused)}>
-                    <svg aria-hidden="true" viewBox="0 0 20 20">
-                      {paused ? (
-                        <path d="m5 3 11 7-11 7Z" />
-                      ) : (
-                        <path d="M6 4v12M14 4v12" strokeWidth="4" />
-                      )}
-                    </svg>
-                    {paused ? "Play video" : "Pause video"}
-                  </button>
-                  <button type="button" onClick={replay}>
-                    <svg aria-hidden="true" viewBox="0 0 20 20">
-                      <path d="M3 9a7 7 0 1 1 1.5 6M3 3v6h6" />
-                    </svg>
-                    Replay
-                  </button>
+          <div className="route-bottom">
+            {filmed && unconfirmed && (
+              <p className="eyebrow">Placeholder directions</p>
+            )}
+            <ol
+              className={still ? "route-steps" : "sr-only"}
+              aria-label="Directions"
+            >
+              {cues.map((cue) => (
+                <li key={cue.n}>{cue.label}</li>
+              ))}
+            </ol>
+            {!still && (
+              <>
+                <div className="route-row">
+                  <p className="route-caption" aria-hidden="true">
+                    <span className="display">{cues[step].n}</span>
+                    <span key={step}>{cues[step].label}</span>
+                  </p>
+                  <div className="route-controls">
+                    <button type="button" onClick={() => setPaused(!paused)}>
+                      <svg aria-hidden="true" viewBox="0 0 20 20">
+                        {paused ? (
+                          <path d="m5 3 11 7-11 7Z" />
+                        ) : (
+                          <path d="M6 4v12M14 4v12" strokeWidth="4" />
+                        )}
+                      </svg>
+                      <span>{paused ? "Play video" : "Pause video"}</span>
+                    </button>
+                    <button type="button" onClick={replay}>
+                      <svg aria-hidden="true" viewBox="0 0 20 20">
+                        <path d="M3 9a7 7 0 1 1 1.5 6M3 3v6h6" />
+                      </svg>
+                      <span>Replay</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
-              <div
-                className="route-progress"
-                role="progressbar"
-                aria-label="Walkthrough step"
-                aria-valuemin={1}
-                aria-valuemax={cues.length}
-                aria-valuenow={step + 1}
-                aria-valuetext={cues[step].label}
-              >
-                {cues.map((cue) => (
-                  <Segment key={cue.n} cue={cue} time={time} />
-                ))}
-              </div>
-            </>
-          )}
+                <div
+                  className="route-progress"
+                  role="progressbar"
+                  aria-label="Walkthrough step"
+                  aria-valuemin={1}
+                  aria-valuemax={cues.length}
+                  aria-valuenow={step + 1}
+                  aria-valuetext={cues[step].label}
+                >
+                  {cues.map((cue) => (
+                    <Segment key={cue.n} cue={cue} time={time} />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </section>

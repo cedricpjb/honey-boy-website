@@ -1,8 +1,9 @@
 import { isLive } from "@/lib/site-mode";
+import { Eyebrow } from "@/components/ui";
 
 /**
- * Shows content still waiting on the owners. Concept mode marks it plainly;
- * the live site never prints a TODO and shows the fallback instead.
+ * Stands in for content still waiting on the owners. The marker and its note are
+ * never printed: concept mode shows a small tag, the live site the fallback.
  */
 export function Todo({
   text,
@@ -16,7 +17,7 @@ export function Todo({
   if (isLive) return fallback && <p>{fallback}</p>;
   return (
     <p className="todo">
-      <strong>TODO</strong> {text.replace(todo, "")}
+      <Eyebrow>Not confirmed yet</Eyebrow>
     </p>
   );
 }

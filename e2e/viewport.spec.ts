@@ -13,7 +13,7 @@ for (const { width, height } of [
       await expect(video).toHaveJSProperty("paused", false);
       await expect
         .poll(() => video.evaluate((v: HTMLVideoElement) => v.currentSrc))
-        .toContain(width <= 768 ? "hero-mobile.mp4" : "hero-desktop.mp4");
+        .toContain("hero-mobile.mp4");
       await expect
         .poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime))
         .toBeGreaterThan(0);

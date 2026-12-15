@@ -197,13 +197,22 @@ body:has(.concept) .door-hero {
   background: var(--ink);
   color: var(--white);
 }
-.filmed :is(picture, video, img, .ink-overlay) {
+/* Portrait screens: the 9:16 clip fills the hero. */
+.door-card {
+  display: contents;
+}
+.door-media,
+.ink-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.filmed :is(picture, video, img) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: -1;
 }
 .ink-overlay {
   background: color-mix(in srgb, var(--ink) 45%, transparent);
@@ -296,6 +305,140 @@ body:has(.filmed) .site-header:not(.solid) :is(.menu-button, .wordmark) {
   .route-progress {
     margin-top: 24px;
     gap: 12px;
+  }
+}
+/* Wider screens: words on the left, the whole clip in a portrait card. */
+@media (min-aspect-ratio: 4/5) {
+  .door-hero.filmed {
+    --hero-height: 100svh;
+    --card-height: calc(var(--hero-height) * 0.705);
+    overflow: clip;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  body:has(.concept) .door-hero.filmed {
+    --hero-height: calc(100svh - 55px);
+  }
+  .filmed::before {
+    content: "";
+    position: absolute;
+    inset: -48px;
+    z-index: -2;
+    background: image-set(
+        url("/video/find-us-poster.avif") type("image/avif"),
+        url("/video/find-us-poster.jpg") type("image/jpeg")
+      )
+      center / cover;
+    filter: blur(28px);
+  }
+  .filmed .ink-overlay {
+    background: color-mix(in srgb, var(--ink) 66%, transparent);
+  }
+  .filmed .door-content {
+    grid-template-columns:
+      minmax(0, 1fr)
+      max(270px, calc(var(--card-height) * 9 / 16));
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(20px, 4vw, 64px);
+  }
+  .filmed :is(.route-top, .route-stage) {
+    grid-column: 1;
+  }
+  .filmed .route-top {
+    align-self: start;
+    gap: 12px;
+  }
+  .filmed .route-stage {
+    container-type: inline-size;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .filmed .route-copy {
+    width: 100%;
+  }
+  .filmed.intro .route-copy h1 {
+    font-size: clamp(1.5rem, 6cqi, 2.5rem);
+  }
+  .filmed.intro h1 span {
+    display: block;
+  }
+  .filmed.revealed .route-copy h1 {
+    font-size: clamp(2.25rem, 11.5cqi, 6rem);
+  }
+  .filmed .route-links {
+    justify-content: flex-start;
+  }
+  .filmed .door-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    min-width: 0;
+  }
+  .door-media {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    flex: none;
+    height: var(--card-height);
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sticker);
+  }
+  .filmed .route-bottom {
+    width: 100%;
+    padding: 8px 10px;
+  }
+  /* One compact row under the card: icon buttons keep their spoken names. */
+  .filmed .route-row {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .filmed .route-caption {
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+    font-size: 0.875rem;
+  }
+  .filmed .route-controls {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0;
+  }
+  .filmed .route-controls button {
+    justify-content: center;
+    width: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  .filmed .route-controls button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .filmed .route-progress {
+    margin-top: 8px;
+    gap: 8px;
+  }
+  .filmed .route-steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+  }
+}
+@media (min-aspect-ratio: 4/5) and (min-width: 769px) {
+  body:has(.concept) .door-hero.filmed {
+    --hero-height: calc(100svh - 34px);
   }
 }
 @media (hover: hover) {

@@ -9,7 +9,9 @@ for (const [name, width, height] of [
   ["mobile", 390, 844],
   ["desktop", 1440, 900],
 ] as const) {
-  test(`the hero plays the real ${name} walkthrough`, async ({ page }) => {
+  test(`the hero plays the whole vertical walk on ${name}`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
     const video = page.locator(".door-hero video");
@@ -18,7 +20,7 @@ for (const [name, width, height] of [
       .toBeGreaterThan(0.5);
     await expect(video).toHaveJSProperty(
       "currentSrc",
-      new URL(`/video/find-us-hero-${name}.mp4`, page.url()).href,
+      new URL("/video/find-us-hero-mobile.mp4", page.url()).href,
     );
   });
 }

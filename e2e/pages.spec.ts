@@ -19,7 +19,7 @@ for (const [path, heading] of [
   }
 }
 
-test("find us lists every step, marks TODOs and titles the map", async ({
+test("find us lists every step, tags unconfirmed notes and titles the map", async ({
   page,
 }) => {
   await page.goto("/find-us");
@@ -29,7 +29,8 @@ test("find us lists every step, marks TODOs and titles the map", async ({
   await expect(
     main.getByRole("img", { name: /^Landmark for step/ }),
   ).toHaveCount(route.steps.filter(({ photo }) => photo).length);
-  await expect(main.locator(".todo").first()).toContainText("TODO");
+  await expect(main.locator(".todo").first()).toHaveText("Not confirmed yet");
+  await expect(main).not.toContainText("TODO");
   await expect(main.locator('[data-hours-status="full"]')).toBeVisible();
   await expect(main.locator("iframe")).toHaveAttribute("title", /^Map of /);
 });
