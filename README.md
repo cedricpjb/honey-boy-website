@@ -2,7 +2,7 @@
 
 A website concept for a new pizza counter that is hard to find: it sits inside a bar, with no door of its own on the street. The site shows you the way in, helps you order for a group, and takes you through a secure test checkout.
 
-> **This is an independent concept, not the shop's official site.** I designed and built it on my own. Checkout runs in Square's sandbox, so no card is ever charged and no order reaches a kitchen.
+> **This is an independent concept, not the shop's official site.** The shop did not commission it, and I built it without their involvement. Checkout runs in Square's sandbox, so no card is ever charged and no order reaches a kitchen.
 
 **Live preview: [honey-boy-pizzeria.vercel.app](https://honey-boy-pizzeria.vercel.app)**
 
