@@ -33,6 +33,6 @@ Following [Square's signature instructions](https://developer.squareup.com/docs/
 
 ## Going live later
 
-Keep ordering paused with `ORDERING_ENABLED=false` until the owners and Cedric approve the launch in [operations](operations.md). The live switch needs a separate reviewed change. Map approved menu IDs to the owners' real variations, add a production SDK environment and checkout host allowlist, replace the sandbox labels and confirm hours, prices, taxes and preparation times. Never run this seed on their catalog.
+Keep ordering paused with `ORDERING_ENABLED=false` until the owners and Cedric approve the launch. The live switch needs a separate reviewed change. Map approved menu IDs to the owners' real variations, add a production SDK environment and checkout host allowlist, replace the sandbox labels and confirm hours, prices, taxes and preparation times. Never run this seed on their catalog.
 
 Use a separate owner-controlled Supabase project with the migration, RLS and no public policies. Use the owners' production Square app, least-privilege credentials, location and production webhook subscription on the final HTTPS domain. Require both `NEXT_PUBLIC_SITE_MODE=live` and `SQUARE_ENVIRONMENT=production` for production. Verify payment and order delivery on their device with an authorized small purchase and refund before reopening ordering. Keep the pause switch available.

@@ -1,6 +1,6 @@
 # AGENTS.md: Honey Boy Pizzeria
 
-An independent website concept by Cedric for Honey Boy Pizzeria: a family-owned New York–style slice shop that three brothers opened in September 2026 inside Eupouria, the self-serve beer bar at 1568 N. High St., Columbus, OH 43201 (South Campus Gateway). It is hard to find if you've never been. Read `docs/brief.md` (facts and features), `DESIGN.md` (look and motion) and `docs/find-us-video.md` before any work.
+An independent website concept by Cedric for Honey Boy Pizzeria: a family-owned New York–style slice shop that three brothers opened in September 2026 inside Eupouria, the self-serve beer bar at 1568 N. High St., Columbus, OH 43201 (South Campus Gateway). It is hard to find if you've never been. Read `DESIGN.md` (look and motion) and `docs/find-us-video.md` before any work.
 
 ## What the site does (and nothing more)
 A small, personal site for a new shop. Five jobs:
@@ -22,7 +22,7 @@ Next.js (App Router) · TypeScript strict · Tailwind v4 · Motion (`motion/reac
 
 ## Who does what
 - **Codex builds everything** (UI, frontend, backend, database, CI). Branches `codex/hb-<task>`.
-- **Claude Opus 5.5 reviews** (see CLAUDE.md and `docs/workflow.md`). It pushes only when asked to "review and fix", with `review-fix:` commits on the PR's branch.
+- **Claude Opus 5.5 reviews** (see CLAUDE.md). It pushes only when asked to "review and fix", with `review-fix:` commits on the PR's branch.
 - **Cedric** (`cedric/hb-*`) owns business facts, the walkthrough video, photos, accounts and keys.
 - BotFather (OpenBot) merges. Never merge your own PR. Never push to main. One task = one branch = one PR; draft PR early.
 
@@ -37,14 +37,14 @@ Next.js (App Router) · TypeScript strict · Tailwind v4 · Motion (`motion/reac
 - **The reference site is a style reference only.** Never copy another restaurant's name, logo, wording, illustrations, photos or exact layouts.
 
 ## Security
-Follow the checklist in `docs/operations.md` section 5 on every PR, and build the ordering pause switch it describes (`ordering.enabled` in content/business.json plus an env override).
+Follow these rules on every PR, and keep the ordering pause switch (`ordering.enabled` in content/business.json plus an env override).
 - No secrets in code, tests, fixtures or logs. New env vars go in `.env.example` with a comment and no value.
 - Square access token, Square webhook signature key and the Supabase service role key are server-only. Verify every Square webhook signature. Make checkout idempotent (idempotency key per cart).
 - RLS ON for every table; no anon policies; writes go through route handlers. zod on all input, rate limits on every write endpoint, honeypot on public forms.
 - Anything touching Square, Supabase, env files, CI or analytics is HIGH RISK: say so at the top of the PR.
 
 ## UI work
-Read `DESIGN.md` first. Mobile at 390px comes first (people open this standing on High Street). Animate transform and opacity only; respect `prefers-reduced-motion`. Screenshots at 1440x900 and 390x844 in `docs/screens/` for every UI PR. Skills in `.agents/skills/`: ui-ux-pro-max, design-taste-frontend, web-design-guidelines (run its audit before "done"), motion, image-to-code, playwright-cli, vercel-react-best-practices.
+Read `DESIGN.md` first. Mobile at 390px comes first (people open this standing on High Street). Animate transform and opacity only; respect `prefers-reduced-motion`. Screenshots at 1440x900 and 390x844 in `docs/screens/` for every UI PR. Skills (installed locally, not in this repo): ui-ux-pro-max, design-taste-frontend, web-design-guidelines (run its audit before "done"), motion, image-to-code, playwright-cli, vercel-react-best-practices.
 
 ## Before you open a PR
 Run the checks (plus `content:check` when content changed), paste the summary lines in the PR, add screenshots for UI work, use the PR template, and do not merge.
