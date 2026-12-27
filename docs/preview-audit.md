@@ -2,6 +2,8 @@
 
 December 13, 2026 · Local production build in concept mode. Lighthouse 13.8.0, default simulated mobile throttling, one navigation per route. Performance target 90. LCP measures when the largest visible element appears. CLS measures layout shifts.
 
+This run was made before the real walkthrough video was added on December 14, 2026.
+
 | Route | Performance | Accessibility | Best practices | SEO | LCP | CLS | Screens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | / | 100 | 100 | 100 | 66 | 1.1 s | 0.000 | [Phone](screens/710/home-390x844-light.png) · [Desktop](screens/710/home-1440x900-light.png) |
